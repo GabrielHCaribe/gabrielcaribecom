@@ -3,236 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plug for creators — pick an offer, post, get paid</title>
-<meta name="description" content="Browse offers, get your link and code, post on your own account and track what you earn.">
+<title>Plug for creators — discover campaigns, post, get paid</title>
+<meta name="description" content="Browse campaigns, get your link and code, post on your own account and track what you earn.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2313795B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23DFF2E8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#111216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233DDC97'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23111216'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F7F7FA;
-    --white: #FFFFFF;
-    --ink: #17171C;
-    --muted: #5C5E6E;
-    --line: #E3E4EC;
-    --accent: #13795B;
-    --accent-dark: #0B5A43;
-    --mint: #DFF2E8;
-    --peach: #FFE1CF;
-    --sky: #DCE8FF;
-    --butter: #FFF1C2;
-    --lilac: #ECE3FF;
-    --rose: #FFDDE4;
-    --warn: #B4541A;
+    color-scheme: dark;
+    --bg: #111216;
+    --panel: #181A20;
+    --panel-2: #20222A;
+    --line: #2B2E38;
+    --text: #F1F2F6;
+    --muted: #9599AB;
+    --accent: #3DDC97;
+    --accent-ink: #062A1B;
+    --accent-soft: rgba(61, 220, 151, .12);
+    --blue: #7EB0FF;
+    --blue-soft: rgba(126, 176, 255, .14);
+    --warn: #FFB38A;
+    --warn-soft: rgba(255, 179, 138, .12);
     --font: "Bricolage Grotesque", system-ui, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.5; color: var(--ink); background: var(--bg); }
+  body { margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.5; color: var(--text); background: var(--bg); }
   a { color: inherit; }
-  button, input { font: inherit; color: inherit; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
   .num { font-variant-numeric: tabular-nums; }
-  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
   .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   [hidden] { display: none !important; }
 
   /* Demo switcher */
-  .demo-bar { background: var(--ink); color: #C9CAD6; font-size: .88rem; }
-  .demo-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
-  .demo-tabs { display: flex; gap: 4px; background: #2A2A33; border-radius: 999px; padding: 3px; }
-  .demo-tabs a { text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; color: #C9CAD6; }
-  .demo-tabs a[aria-current="page"] { background: var(--white); color: var(--ink); }
+  .demo-bar { background: #000; color: #9599AB; font-size: .86rem; border-bottom: 1px solid var(--line); }
+  .demo-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 0; }
+  .demo-tabs { display: flex; gap: 4px; background: #1B1C22; border-radius: 999px; padding: 3px; }
+  .demo-tabs a { text-decoration: none; padding: 5px 13px; border-radius: 999px; font-weight: 600; color: #9599AB; }
+  .demo-tabs a[aria-current="page"] { background: var(--text); color: #000; }
 
   /* Buttons */
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    font-weight: 600; font-size: 1rem; line-height: 1;
-    padding: 14px 20px; border-radius: 999px; border: 2px solid var(--ink);
-    background: var(--ink); color: var(--white); cursor: pointer; text-decoration: none;
-    transition: transform .12s ease, box-shadow .12s ease;
+    font-weight: 700; font-size: .98rem; line-height: 1;
+    padding: 13px 18px; border-radius: 12px; border: 1px solid transparent;
+    background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none;
+    transition: filter .12s ease;
   }
-  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--accent); }
-  .btn:active { transform: none; box-shadow: none; }
-  .btn-ghost { background: var(--white); color: var(--ink); }
-  .btn-green { background: var(--accent); border-color: var(--accent); }
-  .btn-green:hover { box-shadow: 3px 3px 0 var(--ink); }
-  .btn-sm { padding: 10px 14px; font-size: .92rem; }
-  .btn[disabled] { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-ghost { background: var(--panel-2); color: var(--text); border-color: var(--line); }
+  .btn-sm { padding: 9px 12px; font-size: .9rem; border-radius: 10px; }
+  .btn[disabled] { background: var(--panel-2); border-color: var(--line); color: var(--muted); cursor: not-allowed; filter: none; }
 
   /* App header */
-  .app-top { background: var(--white); border-bottom: 1.5px solid var(--line); position: sticky; top: 0; z-index: 20; }
-  .app-top .wrap { display: flex; align-items: center; gap: 20px; height: 66px; }
-  .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
-  .logo small { font-weight: 500; font-size: .95rem; color: var(--muted); letter-spacing: 0; }
-  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
-  .logo-mark::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); }
-  .app-nav { display: flex; gap: 4px; margin-left: 8px; }
-  .app-nav a { text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
-  .app-nav a[aria-current="page"] { background: var(--mint); color: var(--accent-dark); }
-  .count { background: var(--accent); color: var(--white); font-size: .75rem; border-radius: 999px; padding: 2px 7px; }
-  .me { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-  .me-chip { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 5px; font-size: .92rem; }
-  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; font-weight: 800; }
+  .app-top { background: rgba(17,18,22,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .app-top .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.03em; text-decoration: none; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+  .logo-mark::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); }
+  .app-nav { display: flex; gap: 2px; }
+  .app-nav a { text-decoration: none; padding: 8px 12px; border-radius: 10px; font-weight: 600; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+  .app-nav a:hover { color: var(--text); }
+  .app-nav a[aria-current="page"] { color: var(--text); background: var(--panel-2); }
+  .count { background: var(--accent); color: var(--accent-ink); font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 1px 7px; }
+  .search { flex: 1; max-width: 360px; margin-left: auto; position: relative; }
+  .search input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 10px 38px; }
+  .search input::placeholder { color: var(--muted); }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+  .me { display: flex; align-items: center; }
+  .me-chip { display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 4px; font-size: .9rem; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: #3A2F5C; color: #D9CCFF; display: grid; place-items: center; font-weight: 800; }
   .me-chip b { display: block; line-height: 1.1; }
-  .me-chip span { color: var(--muted); font-size: .82rem; }
+  .me-chip span { color: var(--muted); font-size: .8rem; }
 
-  main { padding: 36px 0 120px; }
-  h1 { font-weight: 800; font-stretch: 85%; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 10px; }
-  .lead { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 60ch; }
+  main { padding: 30px 0 100px; }
+  h1 { font-weight: 800; font-stretch: 85%; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 8px; }
+  .lead { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 62ch; }
+  .sec { margin-top: 38px; }
+  .sec-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .sec-top h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
+  .arrows { display: flex; gap: 6px; }
+  .arrows button { width: 36px; height: 36px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; display: grid; place-items: center; font-size: 1.3rem; line-height: 1; }
 
-  /* How strip */
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; margin: 26px 0 30px; counter-reset: s; }
-  .how li { counter-increment: s; display: flex; gap: 12px; align-items: center; background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
-  .how li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--mint); color: var(--accent-dark); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
-  .how li span { font-weight: 400; color: var(--muted); display: block; font-size: .88rem; }
+  /* Logo spot */
+  .logo-spot { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 1.15rem; background: var(--panel-2); border: 1px solid var(--line); }
+  .logo-spot.lg { width: 56px; height: 56px; font-size: 1.45rem; border-radius: 14px; }
+  .verified { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--blue); color: #0B1A33; font-size: .62rem; font-weight: 900; vertical-align: 1px; margin-left: 5px; }
+
+  /* Trending */
+  .trend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; counter-reset: t; list-style: none; padding: 0; margin: 0; }
+  .trend li { counter-increment: t; }
+  .trend button {
+    width: 100%; text-align: left; display: grid; grid-template-columns: 18px 44px 1fr auto; gap: 12px; align-items: center;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer;
+  }
+  .trend button:hover, .card:hover, .new-card:hover { border-color: #444857; }
+  .trend button::before { content: counter(t); font-weight: 800; color: var(--muted); font-size: 1.05rem; }
+  .t-name { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-sub { display: block; color: var(--muted); font-size: .85rem; }
+  .t-rate { text-align: right; font-weight: 800; color: var(--accent); font-size: .95rem; }
+  .t-rate small { display: block; color: var(--muted); font-weight: 400; font-size: .8rem; }
+
+  /* New carousel */
+  .scroller { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(250px, 1fr); gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .new-card { scroll-snap-align: start; text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; display: grid; gap: 12px; }
+  .new-card .row { display: flex; gap: 10px; align-items: center; }
+  .new-pay b { display: block; color: var(--accent); font-size: 1.05rem; }
+  .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 2px 9px; font-size: .78rem; font-weight: 700; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+  .pill-new { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
   /* Filters */
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
-  .chip { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: .92rem; cursor: pointer; }
-  .chip[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
-  .toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; cursor: pointer; }
-  .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
-  .toggle.off { color: var(--muted); cursor: default; }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 13px; font-weight: 600; font-size: .9rem; cursor: pointer; color: var(--muted); }
+  .chip[aria-pressed="true"] { background: var(--text); color: #000; border-color: var(--text); }
+  .filters .right { margin-left: auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  select { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-weight: 600; font-size: .9rem; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; cursor: pointer; }
+  .toggle input { width: 17px; height: 17px; accent-color: var(--accent); }
+  .toggle.off { color: var(--muted); cursor: default; opacity: .7; }
 
-  /* Offer list */
-  .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .offer {
-    display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start;
-    text-align: left; width: 100%; background: var(--white); border: 1.5px solid var(--line); border-radius: 18px;
-    padding: 18px; cursor: pointer; transition: border-color .12s ease;
-  }
-  .offer:hover { border-color: var(--ink); }
-  .tile { width: 56px; height: 56px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; border: 1.5px solid rgba(0,0,0,.08); }
-  .offer-name { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-  .offer-name b { font-size: 1.15rem; letter-spacing: -0.01em; }
-  .offer-body { display: block; }
-  .offer-what { display: block; color: var(--muted); font-size: .93rem; margin: 2px 0 12px; }
-  .pay { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .95rem; }
-  .pay strong { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
-  .pay .sep { color: var(--line); }
-  .req { margin-top: 12px; font-size: .88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
-  .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .8rem; white-space: nowrap; }
-  .badge-ok { background: var(--mint); color: var(--accent-dark); }
-  .badge-no { background: var(--peach); color: var(--warn); }
-  .badge-in { background: var(--sky); color: #23408F; }
-  .empty { background: var(--white); border: 1.5px dashed var(--line); border-radius: 18px; padding: 40px 24px; text-align: center; }
+  /* Campaign cards */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { text-align: left; width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; cursor: pointer; display: flex; flex-direction: column; gap: 14px; }
+  .card-head { display: flex; gap: 12px; align-items: center; }
+  .card-head .names { flex: 1; min-width: 0; }
+  .card-name { display: block; font-weight: 700; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-sub { display: block; color: var(--muted); font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .age { color: var(--muted); font-size: .82rem; align-self: flex-start; }
+  .rates { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rate { background: var(--panel-2); border-radius: 10px; padding: 9px 11px; }
+  .rate span { display: block; color: var(--muted); font-size: .76rem; }
+  .rate b { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; }
+  .rate.sale b { color: var(--accent); }
+  .budget { display: block; }
+  .budget-top { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 6px; }
+  .budget-top b { color: var(--text); font-weight: 700; }
+  .bar { height: 6px; border-radius: 999px; background: var(--panel-2); overflow: hidden; display: block; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+  .plats { display: flex; gap: 4px; }
+  .plat { font-size: .7rem; font-weight: 800; border-radius: 6px; padding: 2px 6px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+  .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px; font-weight: 700; font-size: .76rem; white-space: nowrap; }
+  .badge-ok { background: var(--accent-soft); color: var(--accent); }
+  .badge-no { background: var(--warn-soft); color: var(--warn); }
+  .badge-in { background: var(--blue-soft); color: var(--blue); }
+  .empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 16px; padding: 40px 24px; text-align: center; grid-column: 1 / -1; }
   .empty p { color: var(--muted); margin: 6px 0 18px; }
 
   /* Sheet */
-  .scrim { position: fixed; inset: 0; background: rgba(23,23,28,.42); z-index: 40; }
-  .sheet {
-    position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(540px, 100%);
-    background: var(--white); display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(23,23,28,.15);
-  }
-  .sheet-head { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-bottom: 1.5px solid var(--line); }
-  .sheet-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
-  .sheet-head p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-  .close { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); cursor: pointer; font-size: 1.3rem; line-height: 1; }
-  .sheet-body { overflow-y: auto; padding: 22px 20px 30px; flex: 1; }
-  .sheet-foot { border-top: 1.5px solid var(--line); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--white); }
+  .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 40; }
+  .sheet { position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(540px, 100%); background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+  .sheet-head { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .sheet-head h2 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1.15; }
+  .sheet-head p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+  .close { margin-left: auto; flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: 1.25rem; line-height: 1; }
+  .sheet-body { overflow-y: auto; padding: 20px 20px 30px; flex: 1; }
+  .sheet-foot { border-top: 1px solid var(--line); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); }
   .sheet-foot .btn { width: 100%; }
-  .sheet-foot p { margin: 8px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
-  .block { margin-bottom: 26px; }
-  .block h3 { font-size: 1.05rem; margin: 0 0 10px; letter-spacing: -0.01em; }
-  .earn { background: var(--mint); border-radius: 16px; padding: 16px 18px; }
-  .earn-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1.5px dashed rgba(11,90,67,.25); }
-  .earn-row:last-of-type { border-bottom: 0; }
+  .sheet-foot p { margin: 8px 0 0; font-size: .84rem; color: var(--muted); text-align: center; }
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .stat-row div { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
+  .stat-row span { display: block; color: var(--muted); font-size: .78rem; }
+  .stat-row b { font-size: 1.05rem; }
+  .block { margin-top: 26px; }
+  .block h3 { font-size: 1rem; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .earn { background: var(--panel-2); border-radius: 14px; padding: 6px 16px 14px; }
+  .earn-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
   .earn-row b { font-weight: 800; text-align: right; }
-  .earn-row b small { display: block; font-weight: 400; font-size: .85rem; }
-  .earn .ex { margin: 10px 0 0; font-size: .9rem; color: var(--accent-dark); }
-  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .earn-row b small { display: block; font-weight: 400; font-size: .82rem; color: var(--muted); }
+  .earn .ex { margin: 12px 0 0; font-size: .9rem; color: var(--muted); }
+  .earn .ex b { color: var(--accent); }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
   .checks li { display: flex; gap: 10px; align-items: flex-start; }
-  .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; margin-top: 1px; background: var(--bg); border: 1.5px solid var(--line); color: var(--muted); }
-  .mark.ok { background: var(--accent); border-color: var(--accent); color: var(--white); }
-  .mark.no { background: var(--peach); border-color: var(--peach); color: var(--warn); }
-  .checks small { display: block; color: var(--muted); font-size: .85rem; }
-  .ideas { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
-  .perk { display: flex; gap: 12px; align-items: center; background: var(--butter); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
-  .perk::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E2B100; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .88rem; margin: -6px 0 22px; }
+  .mark { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: .72rem; font-weight: 900; margin-top: 2px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+  .mark.ok { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .mark.no { background: var(--warn); border-color: var(--warn); color: #2B1305; }
+  .checks small { display: block; color: var(--muted); font-size: .84rem; }
+  .ideas { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: #D6D8E2; }
+  .perk { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-weight: 600; }
+  .tops { list-style: none; padding: 0; margin: 0; counter-reset: v; }
+  .tops li { counter-increment: v; display: grid; grid-template-columns: 18px 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+  .tops li::before { content: counter(v); color: var(--muted); font-weight: 800; }
+  .tops span { color: var(--muted); }
+  .tops b { color: var(--accent); }
 
   /* Kit */
-  .kit { border: 2px solid var(--ink); border-radius: 18px; padding: 18px; margin-bottom: 26px; }
-  .kit h3 { margin: 0 0 4px; font-size: 1.2rem; }
-  .kit > p { margin: 0 0 14px; color: var(--muted); font-size: .93rem; }
-  .copy-row { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 12px; padding: 10px 10px 10px 14px; margin-bottom: 8px; }
-  .copy-row span { font-size: .8rem; color: var(--muted); display: block; }
-  .copy-row code { font-family: var(--font); font-weight: 800; font-size: 1.1rem; letter-spacing: .01em; word-break: break-all; }
+  .kit { border: 1px solid var(--accent); background: linear-gradient(180deg, rgba(61,220,151,.07), transparent 70%); border-radius: 16px; padding: 18px; }
+  .kit h3 { margin: 0 0 4px; font-size: 1.15rem; }
+  .kit > p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; }
+  .copy-row { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 9px 9px 14px; margin-bottom: 8px; }
+  .copy-row span { font-size: .78rem; color: var(--muted); display: block; }
+  .copy-row code { font-family: var(--font); font-weight: 800; font-size: 1.05rem; word-break: break-all; }
   .copy-row .btn { margin-left: auto; flex: none; }
   .steps { list-style: none; counter-reset: k; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
-  .steps li { counter-increment: k; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
-  .steps li::before { content: counter(k); width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+  .steps li { counter-increment: k; display: grid; grid-template-columns: 26px 1fr; gap: 10px; }
+  .steps li::before { content: counter(k); width: 26px; height: 26px; border-radius: 50%; background: var(--text); color: #000; display: grid; place-items: center; font-weight: 800; font-size: .82rem; }
   .steps b { display: block; }
-  .steps small { color: var(--muted); font-size: .88rem; }
-  .submit { display: grid; gap: 8px; margin-top: 4px; }
-  .submit input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; background: var(--white); }
+  .steps small { color: var(--muted); font-size: .86rem; }
+  .submit { display: grid; gap: 8px; margin-top: 8px; }
+  .submit input { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); }
   .submit input[aria-invalid="true"] { border-color: var(--warn); }
-  .field-err { color: var(--warn); font-size: .88rem; margin: 0; min-height: 1.2em; }
+  .field-err { color: var(--warn); font-size: .86rem; margin: 0; min-height: 1.2em; }
 
   /* Connect modal */
-  .modal { position: fixed; z-index: 51; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, 100% - 24px); background: var(--white); border-radius: 22px; padding: 24px; box-shadow: 0 20px 60px rgba(23,23,28,.25); }
-  .modal h2 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .modal { position: fixed; z-index: 51; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(430px, 100% - 24px); background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .modal h2 { margin: 0 0 6px; font-size: 1.4rem; letter-spacing: -0.02em; }
   .modal > p { margin: 0 0 18px; color: var(--muted); }
-  .modal label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
-  .modal input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .modal label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+  .modal input { width: 100%; border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 11px 14px; margin-bottom: 14px; }
   .modal .demo-note { font-weight: 400; color: var(--muted); }
   .platforms { display: grid; gap: 8px; margin-top: 4px; }
-  .platforms .btn { width: 100%; justify-content: flex-start; padding: 14px 16px; }
-  .p-dot { width: 22px; height: 22px; border-radius: 7px; }
+  .platforms .btn { width: 100%; justify-content: flex-start; padding: 13px 16px; }
+  .p-dot { width: 20px; height: 20px; border-radius: 6px; }
   .modal-x { position: absolute; top: 14px; right: 14px; }
   .modal-scrim { z-index: 50; }
 
   /* My videos */
-  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 28px; }
-  .stat { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-  .stat span { color: var(--muted); font-size: .9rem; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .stat span { color: var(--muted); font-size: .88rem; display: block; }
   .stat b { font-size: 1.9rem; font-weight: 800; font-stretch: 85%; letter-spacing: -0.02em; display: block; line-height: 1.1; margin-top: 4px; }
-  .stat small { color: var(--muted); font-size: .85rem; }
-  .stat.main { background: var(--mint); border-color: var(--mint); }
-  .vids { display: grid; gap: 12px; }
-  .vid { background: var(--white); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; }
-  .vid .tile { width: 48px; height: 48px; font-size: 1.2rem; border-radius: 13px; }
+  .stat small { color: var(--muted); font-size: .84rem; }
+  .stat.main { border-color: var(--accent); }
+  .stat.main b { color: var(--accent); }
+  .vids { display: grid; gap: 10px; }
+  .vid { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; }
   .vid-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .vid-title b { font-size: 1.05rem; }
-  .vid-url { color: var(--muted); font-size: .85rem; word-break: break-all; display: block; margin-top: 2px; }
+  .vid-url { color: var(--muted); font-size: .84rem; word-break: break-all; display: block; margin-top: 2px; }
   .vid-nums { display: flex; gap: 22px; text-align: right; }
-  .vid-nums span { display: block; color: var(--muted); font-size: .8rem; }
-  .vid-nums b { font-size: 1.1rem; }
-  .vid-nums .earned b { color: var(--accent-dark); }
-  .status { display: inline-flex; align-items: center; gap: 6px; }
-  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .vid-nums span { display: block; color: var(--muted); font-size: .78rem; }
+  .vid-nums b { font-size: 1.08rem; }
+  .vid-nums .earned b { color: var(--accent); }
+  .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
   .live::before { animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .3; } }
   .note { color: var(--muted); font-size: .9rem; margin-top: 18px; }
 
-  /* Toast */
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--white); padding: 12px 18px; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); max-width: calc(100% - 32px); }
-
-  footer { color: var(--muted); font-size: .88rem; padding-bottom: 40px; }
-  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--text); color: #000; padding: 12px 18px; border-radius: 12px; font-weight: 700; max-width: calc(100% - 32px); }
+  footer { color: var(--muted); font-size: .86rem; padding-bottom: 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
   .linkish { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--muted); }
 
-  @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } .btn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } }
 
-  @media (max-width: 860px) {
-    .offers { grid-template-columns: 1fr; }
-    .how { grid-template-columns: 1fr; gap: 8px; }
-    .vid { grid-template-columns: 48px 1fr; }
-    .vid-nums { grid-column: 1 / -1; justify-content: space-between; text-align: left; border-top: 1.5px solid var(--line); padding-top: 12px; }
+  @media (max-width: 1000px) {
+    .trend, .grid { grid-template-columns: repeat(2, 1fr); }
   }
-  @media (max-width: 640px) {
-    .app-top .wrap { gap: 10px; height: auto; padding: 10px 0; flex-wrap: wrap; }
-    .logo small { display: none; }
-    .app-nav { order: 3; width: 100%; margin: 0; }
-    .app-nav a { flex: 1; justify-content: center; }
-    .me-chip span { display: none; }
+  @media (max-width: 760px) {
+    .search { order: 4; max-width: none; flex-basis: 100%; margin: 0; }
+    .app-top .wrap { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 10px 14px; }
+    .me { margin-left: auto; }
+    .me-chip span, .hide-sm { display: none; }
+    .me-chip { padding-right: 10px; }
+    .logo-word { display: none; }
+    .app-top { position: static; }
+    .app-nav a { padding: 8px 9px; }
+    .trend li:nth-child(n+5) { display: none; }
+    .trend, .grid { grid-template-columns: 1fr; }
+    .filters .right { margin-left: 0; width: 100%; justify-content: space-between; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stats .stat:first-child { grid-column: 1 / -1; }
-    .toggle { margin-left: 0; width: 100%; }
-    .sheet { width: 100%; }
+    .vid { grid-template-columns: 44px 1fr; }
+    .vid-nums { grid-column: 1 / -1; justify-content: space-between; text-align: left; border-top: 1px solid var(--line); padding-top: 12px; }
+    .sheet { width: 100%; border-left: 0; }
     .demo-bar .label { display: none; }
     .demo-bar .wrap { justify-content: center; }
   }
@@ -252,33 +291,55 @@
 
 <header class="app-top">
   <div class="wrap">
-    <a class="logo" href="#offers"><span class="logo-mark" aria-hidden="true"></span>plug <small>for creators</small></a>
+    <a class="logo" href="#discover" aria-label="Plug"><span class="logo-mark" aria-hidden="true"></span><span class="logo-word">plug</span></a>
     <nav class="app-nav" aria-label="App">
-      <a href="#offers" id="nav-offers">Offers</a>
+      <a href="#discover" id="nav-discover">Discover</a>
       <a href="#videos" id="nav-videos">My videos <span class="count" id="vid-count" hidden>0</span></a>
     </nav>
+    <label class="search"><span class="visually-hidden">Search campaigns</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search campaigns" autocomplete="off">
+    </label>
     <div class="me" id="me"></div>
   </div>
 </header>
 
 <main>
-  <!-- Offers view -->
-  <section class="wrap" id="view-offers" aria-labelledby="offers-title">
-    <h1 id="offers-title">Pick something to post about</h1>
-    <p class="lead">Every offer pays you for sales from your video, and most also pay for views. Post on your own account; we track the rest.</p>
-    <ol class="how">
-      <li><div>Pick an offer<span>Check you qualify before you film</span></div></li>
-      <li><div>Get your link and code<span>One tap once your account is connected</span></div></li>
-      <li><div>Post, then paste the link here<span>Views and sales start counting</span></div></li>
-    </ol>
-    <div class="filters" role="group" aria-label="Filter offers">
-      <div id="chips" style="display:contents"></div>
-      <label class="toggle off" id="qual-toggle"><input type="checkbox" id="only-qual" disabled> Only offers I qualify for</label>
+  <section class="wrap" id="view-discover" aria-labelledby="disc-title">
+    <h1 id="disc-title">Discover campaigns</h1>
+    <p class="lead">Join a campaign, post on your own account with your code, then submit the link. You earn on every sale, and most campaigns pay for views too.</p>
+
+    <div class="sec" id="trend-sec">
+      <div class="sec-top"><h2>Trending this week</h2></div>
+      <ol class="trend" id="trend"></ol>
     </div>
-    <div class="offers" id="offer-list"></div>
+
+    <div class="sec" id="new-sec">
+      <div class="sec-top"><h2>New campaigns</h2>
+        <div class="arrows"><button type="button" id="new-prev" aria-label="Scroll back">&#8249;</button><button type="button" id="new-next" aria-label="Scroll forward">&#8250;</button></div>
+      </div>
+      <div class="scroller" id="new"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-top"><h2>All campaigns</h2></div>
+      <div class="filters" role="group" aria-label="Filter campaigns">
+        <div id="chips" style="display:contents"></div>
+        <div class="right">
+          <label class="toggle off" id="qual-toggle"><input type="checkbox" id="only-qual" disabled> I qualify</label>
+          <label><span class="visually-hidden">Sort by</span>
+            <select id="sort">
+              <option value="pay">Highest paying</option>
+              <option value="budget">Most budget left</option>
+              <option value="new">Newest</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
   </section>
 
-  <!-- Videos view -->
   <section class="wrap" id="view-videos" aria-labelledby="videos-title" hidden>
     <h1 id="videos-title">My videos</h1>
     <p class="lead">Views and sales update through the day. Earnings are held for 7 days so refunds and fake views come off first, then paid every Friday.</p>
@@ -299,11 +360,9 @@
   </div>
 </footer>
 
-<!-- Offer sheet -->
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
 
-<!-- Connect modal -->
 <div class="scrim modal-scrim" id="modal-scrim" hidden></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
   <button class="close modal-x" type="button" id="modal-close" aria-label="Close">&times;</button>
@@ -314,7 +373,7 @@
   <label for="followers">Followers <span class="demo-note">(demo only, normally read from your account)</span></label>
   <input id="followers" type="number" inputmode="numeric" min="0" value="2400">
   <div class="platforms">
-    <button class="btn btn-ghost" type="button" data-platform="TikTok"><span class="p-dot" style="background:#17171C"></span>Connect TikTok</button>
+    <button class="btn btn-ghost" type="button" data-platform="TikTok"><span class="p-dot" style="background:#F1F2F6"></span>Connect TikTok</button>
     <button class="btn btn-ghost" type="button" data-platform="Instagram"><span class="p-dot" style="background:#E86A92"></span>Connect Instagram</button>
     <button class="btn btn-ghost" type="button" data-platform="YouTube"><span class="p-dot" style="background:#E5483A"></span>Connect YouTube</button>
   </div>
@@ -327,138 +386,164 @@
   // ---------- Data ----------
   var BASE_MUSTS = ['Say your code out loud or put it on screen', 'Add #ad to your caption', 'At least 15 seconds long'];
   var OFFERS = [
-    { id: 'halo', name: 'Halo Sleep', cat: 'Health', what: 'Blackout sleep masks', color: 'peach',
+    { id: 'halo', name: 'Halo Sleep', cat: 'Health', what: 'Blackout sleep masks', logo: ['#3B2A22', '#FFC9A8'], verified: true, age: 12, trend: 2,
       sale: { type: 'pct', value: 15, aov: 42 }, views: { rate: 0.50, cap: 500 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'US or Canada',
-      perk: 'Free mask shipped to you in 3 days', budget: 4200, posted: 132,
+      perk: 'Free mask shipped to you in 3 days', total: 10000, paid: 5800, posted: 132,
       musts: ['Show yourself wearing the mask'], ideas: ['"I slept in total darkness for 7 nights"', 'The thing that fixed my 6am wake-ups', 'Your sleep score before and after'] },
-    { id: 'ledgerly', name: 'Ledgerly', cat: 'Apps', what: 'Budgeting app with a free trial', color: 'butter',
+    { id: 'ledgerly', name: 'Ledgerly', cat: 'Apps', what: 'Budgeting app with a free trial', logo: ['#3A3418', '#FFE27A'], verified: true, age: 20, trend: 4,
       sale: { type: 'flat', value: 18, unit: 'paid signup' }, views: { rate: 0.30, cap: 300 }, min: 500, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
-      perk: 'Free year of Ledgerly Premium', budget: 6000, posted: 88,
+      perk: 'Free year of Ledgerly Premium', total: 15000, paid: 9000, posted: 88,
       musts: ['Show the app on your screen'], ideas: ['"How I saved $500 this month"', 'Rate my spending, then fix it', 'A no-spend week with the app'] },
-    { id: 'fernway', name: 'Fernway', cat: 'Food', what: 'Plant-based protein powder', color: 'mint',
+    { id: 'fernway', name: 'Fernway', cat: 'Food', what: 'Plant-based protein powder', logo: ['#173327', '#8FE6BC'], verified: false, age: 2, trend: 7,
       sale: { type: 'pct', value: 20, aov: 55 }, views: { rate: 0.40, cap: 400 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'US only',
-      perk: 'Free tub in the flavour you pick', budget: 3100, posted: 61,
+      perk: 'Free tub in the flavour you pick', total: 5000, paid: 1900, posted: 61,
       musts: ['Make or drink something with it on camera'], ideas: ['A taste test with a friend', 'What I eat in a day, high protein', 'Rating every flavour'] },
-    { id: 'northlane', name: 'Northlane Tutors', cat: 'Education', what: 'Online SAT and MCAT prep', color: 'sky',
+    { id: 'northlane', name: 'Northlane Tutors', cat: 'Education', what: 'Online SAT and MCAT prep', logo: ['#1B2742', '#9BBDFF'], verified: true, age: 30, trend: 9,
       sale: { type: 'flat', value: 35, unit: 'booked student' }, views: null, min: 0, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'US or Canada',
-      perk: 'Free full-length practice test', budget: 5000, posted: 40,
+      perk: 'Free full-length practice test', total: 8000, paid: 3000, posted: 40,
       musts: ['Mention the free first session'], ideas: ['How I raised my score by 150 points', 'Study with me for an hour', 'The mistake everyone makes on test day'] },
-    { id: 'brightcup', name: 'Brightcup', cat: 'Home', what: 'Reusable coffee cups', color: 'rose',
+    { id: 'brightcup', name: 'Brightcup', cat: 'Home', what: 'Reusable coffee cups', logo: ['#3A1E27', '#FFB0C3'], verified: false, age: 5, trend: 6,
       sale: { type: 'pct', value: 18, aov: 30 }, views: { rate: 0.35, cap: 250 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'Anywhere',
-      perk: 'Free cup in your colour', budget: 2400, posted: 104,
+      perk: 'Free cup in your colour', total: 4000, paid: 1600, posted: 104,
       musts: ['Use the cup in your real routine'], ideas: ['My morning coffee routine', 'Drop test, does it leak?', 'How much I saved skipping paper cups'] },
-    { id: 'loop', name: 'Loop Laundry', cat: 'Services', what: 'Laundry pickup and delivery', color: 'lilac',
+    { id: 'loop', name: 'Loop Laundry', cat: 'Services', what: 'Laundry pickup and delivery', logo: ['#2A2140', '#C9B5FF'], verified: false, age: 1, trend: 10,
       sale: { type: 'flat', value: 12, unit: 'first order' }, views: { rate: 0.25, cap: 200 }, min: 500, platforms: ['TikTok', 'Instagram'], region: 'Toronto or Montreal only',
-      perk: '$40 of free laundry', budget: 1800, posted: 27,
+      perk: '$40 of free laundry', total: 3000, paid: 1200, posted: 27,
       musts: ['Show the pickup or the folded delivery'], ideas: ['I outsourced my laundry for a month', 'Student apartment hack', 'Timing a pickup to delivery'] },
-    { id: 'pixelpal', name: 'Pixelpal', cat: 'Apps', what: 'Photo editing app', color: 'lilac',
+    { id: 'pixelpal', name: 'Pixelpal', cat: 'Apps', what: 'Photo editing app', logo: ['#2A2140', '#D8C7FF'], verified: true, age: 8, trend: 1,
       sale: { type: 'flat', value: 8, unit: 'paid subscriber' }, views: { rate: 0.60, cap: 600 }, min: 2000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
-      perk: 'Free Pixelpal Pro for life', budget: 9000, posted: 210,
+      perk: 'Free Pixelpal Pro for life', total: 25000, paid: 16000, posted: 210,
       musts: ['Show a before and after edit'], ideas: ['Editing my camera roll in 30 seconds', 'Recreating a famous photo look', 'Fixing my friends\' photos'] },
-    { id: 'ember', name: 'Ember & Oak', cat: 'Home', what: 'Hand-poured soy candles', color: 'peach',
+    { id: 'ember', name: 'Ember & Oak', cat: 'Home', what: 'Hand-poured soy candles', logo: ['#3B2A22', '#FFD2A6'], verified: false, age: 3, trend: 8,
       sale: { type: 'pct', value: 25, aov: 38 }, views: null, min: 0, platforms: ['TikTok', 'Instagram'], region: 'US or Canada',
-      perk: 'Two free candles', budget: 1500, posted: 33,
+      perk: 'Two free candles', total: 2500, paid: 1000, posted: 33,
       musts: ['Light the candle on camera'], ideas: ['Room reset with me', 'Ranking scents blind', 'Cozy desk setup'] },
-    { id: 'stride', name: 'Stride Lab', cat: 'Health', what: 'Custom running insoles', color: 'sky',
+    { id: 'stride', name: 'Stride Lab', cat: 'Health', what: 'Custom running insoles', logo: ['#1B2742', '#A9C6FF'], verified: true, age: 15, trend: 5,
       sale: { type: 'pct', value: 15, aov: 60 }, views: { rate: 0.45, cap: 450 }, min: 5000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'US only',
-      perk: 'Free pair fitted to your shoes', budget: 7500, posted: 52,
+      perk: 'Free pair fitted to your shoes', total: 12000, paid: 4500, posted: 52,
       musts: ['Show them in your shoes on a run'], ideas: ['My first 10K with new insoles', 'Fixing my shin splints', 'Runner\'s honest review'] },
-    { id: 'quill', name: 'Quill', cat: 'Apps', what: 'AI note taker for students', color: 'mint',
+    { id: 'quill', name: 'Quill', cat: 'Apps', what: 'AI note taker for students', logo: ['#173327', '#9DF0C8'], verified: true, age: 0, trend: 3,
       sale: { type: 'flat', value: 10, unit: 'paid signup' }, views: { rate: 0.50, cap: 500 }, min: 1000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
-      perk: 'Free semester of Quill Pro', budget: 5200, posted: 147,
+      perk: 'Free semester of Quill Pro', total: 10000, paid: 4800, posted: 147,
       musts: ['Show Quill taking notes in a real class or lecture'], ideas: ['How I study for finals in half the time', 'Lecture to flashcards in one click', 'Day in my life as a student'] }
   ];
   var CATS = ['All', 'Apps', 'Health', 'Food', 'Home', 'Education', 'Services'];
-  var COLORS = { peach: '--peach', butter: '--butter', mint: '--mint', sky: '--sky', rose: '--rose', lilac: '--lilac' };
+  var HANDLES = ['@jules.makes', '@coffeewithkai', '@sam.studies', '@runwithrae', '@thenoahfiles', '@lena.loves', '@dev.daily', '@mira.irl', '@budgetbex', '@tomtries'];
 
   // ---------- State ----------
   var KEY = 'plug-demo-v1';
   var state = { me: null, joined: {}, videos: [] };
   try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) state = saved; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-  var filter = 'All', onlyQual = false, openId = null, pendingJoin = null, lastFocus = null;
+  var cat = 'All', onlyQual = false, sortBy = 'pay', query = '', openId = null, pendingJoin = null, lastFocus = null;
 
   // ---------- Helpers ----------
   var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   var usd0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   var int = new Intl.NumberFormat('en-US');
   function $(id) { return document.getElementById(id); }
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function byId(id) { for (var i = 0; i < OFFERS.length; i++) if (OFFERS[i].id === id) return OFFERS[i]; }
+  function k(n) { return n >= 1000 ? '$' + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K' : '$' + n; }
   function perSale(o) { return o.sale.type === 'pct' ? o.sale.aov * o.sale.value / 100 : o.sale.value; }
-  function saleLabel(o) { return o.sale.type === 'pct' ? o.sale.value + '% of each sale' : usd0.format(o.sale.value) + ' per ' + o.sale.unit; }
-  function viewLabel(o) { return o.views ? usd.format(o.views.rate) + ' per 1,000 views' : 'Sales only'; }
+  function saleShort(o) { return o.sale.type === 'pct' ? o.sale.value + '%' : usd0.format(o.sale.value); }
+  function saleSub(o) { return o.sale.type === 'pct' ? 'of each sale' : 'per ' + o.sale.unit; }
+  function saleLabel(o) { return saleShort(o) + ' ' + saleSub(o); }
+  function viewShort(o) { return o.views ? usd.format(o.views.rate) + '/1K views' : 'sales only'; }
   function earnings(o, views, sales) { var v = o.views ? Math.min(views / 1000 * o.views.rate, o.views.cap) : 0; return sales * perSale(o) + v; }
   function minLabel(o) { return o.min ? int.format(o.min) + '+ followers' : 'Any follower count'; }
-  function tile(o) { return '<span class="tile" style="background:var(' + COLORS[o.color] + ')" aria-hidden="true">' + esc(o.name.charAt(0)) + '</span>'; }
-  function qualifies(o) {
-    if (!state.me) return null;
-    return state.me.followers >= o.min && o.platforms.indexOf(state.me.platform) > -1;
-  }
-  function whyNot(o) {
-    if (o.platforms.indexOf(state.me.platform) < 0) return 'Not on ' + state.me.platform;
-    return 'Needs ' + int.format(o.min) + ' followers';
+  function ageLabel(d) { return d === 0 ? 'today' : d < 30 ? d + 'd' : Math.round(d / 30) + 'mo'; }
+  function logo(o, lg) { return '<span class="logo-spot' + (lg ? ' lg' : '') + '" style="background:' + o.logo[0] + ';color:' + o.logo[1] + '" aria-hidden="true">' + esc(o.name.charAt(0)) + '</span>'; }
+  function tick(o) { return o.verified ? '<span class="verified" title="Verified company">&#10003;</span>' : ''; }
+  function plats(o) { return '<span class="plats">' + o.platforms.map(function (p) { return '<span class="plat" title="' + p + '">' + { TikTok: 'TT', Instagram: 'IG', YouTube: 'YT' }[p] + '</span>'; }).join('') + '</span>'; }
+  function qualifies(o) { if (!state.me) return null; return state.me.followers >= o.min && o.platforms.indexOf(state.me.platform) > -1; }
+  function whyNot(o) { return o.platforms.indexOf(state.me.platform) < 0 ? 'Not on ' + state.me.platform : 'Needs ' + int.format(o.min) + ' followers'; }
+  function badge(o) {
+    var q = qualifies(o);
+    if (state.joined[o.id]) return '<span class="badge badge-in">Joined</span>';
+    if (q === true) return '<span class="badge badge-ok">You qualify</span>';
+    if (q === false) return '<span class="badge badge-no">' + esc(whyNot(o)) + '</span>';
+    return '';
   }
   function fmtDate(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
   function payDay(ts) { var d = new Date(ts + 7 * 864e5); while (d.getDay() !== 5) d = new Date(d.getTime() + 864e5); return d; }
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2800); }
-  function copy(text, what) {
-    function done() { toast(what + ' copied'); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();
-  }
+  function copy(text, what) { function done() { toast(what + ' copied'); } if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done(); }
+  function seeded(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return function () { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
+  function bindOpen(root) { all('[data-open]', root).forEach(function (b) { b.onclick = function () { location.hash = 'c/' + b.dataset.open; }; }); }
 
   // ---------- Header ----------
   function renderMe() {
     var el = $('me');
     if (state.me) {
-      el.innerHTML = '<div class="me-chip"><span class="avatar">' + esc(state.me.handle.charAt(1).toUpperCase() || 'Y') + '</span><div><b>' + esc(state.me.handle) + '</b><span>' + int.format(state.me.followers) + ' on ' + esc(state.me.platform) + '</span></div></div>';
+      el.innerHTML = '<div class="me-chip"><span class="avatar">' + esc((state.me.handle.charAt(1) || 'Y').toUpperCase()) + '</span><div><b>' + esc(state.me.handle) + '</b><span>' + int.format(state.me.followers) + ' on ' + esc(state.me.platform) + '</span></div></div>';
     } else {
-      el.innerHTML = '<button class="btn btn-sm" type="button" id="connect-btn">Connect account</button>';
+      el.innerHTML = '<button class="btn btn-sm" type="button" id="connect-btn">Connect<span class="hide-sm"> account</span></button>';
       $('connect-btn').onclick = function () { openModal(null); };
     }
-    var qt = $('qual-toggle'), oq = $('only-qual');
-    oq.disabled = !state.me; qt.classList.toggle('off', !state.me);
-    var n = state.videos.length, c = $('vid-count');
-    c.hidden = !n; c.textContent = n;
+    $('only-qual').disabled = !state.me; $('qual-toggle').classList.toggle('off', !state.me);
+    var n = state.videos.length, c = $('vid-count'); c.hidden = !n; c.textContent = n;
   }
 
-  // ---------- Offers ----------
-  function renderChips() {
-    $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === filter) + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { filter = b.dataset.cat; renderChips(); renderOffers(); }; });
+  // ---------- Discover ----------
+  function renderTrending() {
+    var list = OFFERS.slice().sort(function (a, b) { return a.trend - b.trend; }).slice(0, 6);
+    $('trend').innerHTML = list.map(function (o) {
+      return '<li><button type="button" data-open="' + o.id + '">' + logo(o) +
+        '<span style="min-width:0"><span class="t-name">' + esc(o.name) + tick(o) + '</span><span class="t-sub">' + k(o.paid) + ' of ' + k(o.total) + ' paid out</span></span>' +
+        '<span class="t-rate">' + esc(saleShort(o)) + '<small>' + esc(o.views ? usd.format(o.views.rate) + '/1K' : 'sales only') + '</small></span></button></li>';
+    }).join('');
+    bindOpen($('trend'));
   }
-  function renderOffers() {
+  function renderNew() {
+    var list = OFFERS.filter(function (o) { return o.age <= 5; }).sort(function (a, b) { return a.age - b.age; });
+    $('new').innerHTML = list.map(function (o) {
+      return '<button class="new-card" type="button" data-open="' + o.id + '"><span class="row">' + logo(o) +
+        '<span style="min-width:0;flex:1"><span class="card-name">' + esc(o.name) + tick(o) + '</span><span class="card-sub">' + esc(o.cat) + '</span></span>' +
+        '<span class="pill pill-new">' + ageLabel(o.age) + '</span></span>' +
+        '<span class="new-pay"><b>' + esc(saleLabel(o)) + '</b><span class="t-sub">' + esc(o.views ? '+ ' + viewShort(o) : 'Sales only') + '</span></span></button>';
+    }).join('');
+    bindOpen($('new'));
+  }
+  function card(o) {
+    var pct = Math.round(o.paid / o.total * 100);
+    return '<button class="card" type="button" data-open="' + o.id + '">' +
+      '<span class="card-head">' + logo(o) + '<span class="names"><span class="card-name">' + esc(o.name) + tick(o) + '</span><span class="card-sub">' + esc(o.what) + '</span></span><span class="age">' + ageLabel(o.age) + '</span></span>' +
+      '<span class="rates"><span class="rate sale"><span>' + (o.sale.type === 'pct' ? 'Per sale' : 'Per ' + esc(o.sale.unit)) + '</span><b>' + esc(saleShort(o)) + '</b></span><span class="rate"><span>Per 1K views</span><b>' + (o.views ? usd.format(o.views.rate) : 'None') + '</b></span></span>' +
+      '<span class="budget"><span class="budget-top"><span><b>' + k(o.paid) + '</b> / ' + k(o.total) + ' paid out</span><span>' + pct + '%</span></span><span class="bar"><i style="width:' + pct + '%"></i></span></span>' +
+      '<span class="card-foot"><span>' + int.format(o.posted) + ' videos</span>' + plats(o) + badge(o) + '</span></button>';
+  }
+  function renderGrid() {
+    var q = query.toLowerCase();
     var list = OFFERS.filter(function (o) {
-      if (filter !== 'All' && o.cat !== filter) return false;
+      if (cat !== 'All' && o.cat !== cat) return false;
       if (onlyQual && state.me && !qualifies(o)) return false;
+      if (q && (o.name + ' ' + o.what + ' ' + o.cat).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
-    if (!list.length) {
-      $('offer-list').innerHTML = '<div class="empty"><b>No offers match</b><p>Try another category, or turn off the qualify filter.</p></div>';
-      return;
-    }
-    $('offer-list').innerHTML = list.map(function (o) {
-      var q = qualifies(o), badge = '';
-      if (state.joined[o.id]) badge = '<span class="badge badge-in">You\'re in</span>';
-      else if (q === true) badge = '<span class="badge badge-ok">You qualify</span>';
-      else if (q === false) badge = '<span class="badge badge-no">' + esc(whyNot(o)) + '</span>';
-      return '<button class="offer" type="button" data-open="' + o.id + '">' + tile(o) +
-        '<span class="offer-body"><span class="offer-name"><b>' + esc(o.name) + '</b>' + badge + '</span>' +
-        '<span class="offer-what">' + esc(o.what) + '</span>' +
-        '<span class="pay"><span><strong>' + esc(saleLabel(o)) + '</strong></span>' + (o.views ? '<span>+ ' + esc(viewLabel(o)) + '</span>' : '') + '</span>' +
-        '<span class="req"><span>' + esc(minLabel(o)) + '</span><span>' + esc(o.platforms.join(', ')) + '</span><span>' + esc(o.region) + '</span></span></span></button>';
-    }).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) { b.onclick = function () { location.hash = 'offer/' + b.dataset.open; }; });
+    list.sort(function (a, b) {
+      if (sortBy === 'budget') return (b.total - b.paid) - (a.total - a.paid);
+      if (sortBy === 'new') return a.age - b.age;
+      return earnings(b, 20000, 10) - earnings(a, 20000, 10);
+    });
+    $('grid').innerHTML = list.length ? list.map(card).join('') : '<div class="empty"><b>No campaigns match</b><p>Try another category or search, or turn off "I qualify".</p></div>';
+    bindOpen($('grid'));
+    var browsing = q || cat !== 'All' || onlyQual;
+    $('trend-sec').hidden = !!browsing; $('new-sec').hidden = !!browsing;
   }
+  function renderChips() {
+    $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === cat) + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
+    all('[data-cat]').forEach(function (b) { b.onclick = function () { cat = b.dataset.cat; renderChips(); renderGrid(); }; });
+  }
+  function renderDiscover() { renderTrending(); renderNew(); renderGrid(); }
 
-  // ---------- Sheet ----------
+  // ---------- Campaign sheet ----------
   function openSheet(id) {
-    var o = byId(id); if (!o) { location.hash = 'offers'; return; }
+    var o = byId(id); if (!o) { location.hash = 'discover'; return; }
     if (openId !== id) lastFocus = document.activeElement;
-    openId = id;
-    renderSheet();
-    $('scrim').hidden = false; $('sheet').hidden = false;
-    document.body.style.overflow = 'hidden';
+    openId = id; renderSheet();
+    $('scrim').hidden = false; $('sheet').hidden = false; document.body.style.overflow = 'hidden';
     setTimeout(function () { var c = $('sheet').querySelector('.close'); if (c) c.focus(); }, 0);
   }
   function closeSheet() {
@@ -467,95 +552,93 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   function check(ok, text, sub) {
-    var cls = ok === true ? 'ok' : ok === false ? 'no' : '';
-    var sym = ok === true ? '&#10003;' : ok === false ? '&#10005;' : '';
+    var cls = ok === true ? 'ok' : ok === false ? 'no' : '', sym = ok === true ? '&#10003;' : ok === false ? '&#10005;' : '';
     return '<li><span class="mark ' + cls + '" aria-hidden="true">' + sym + '</span><div>' + text + (sub ? '<small>' + sub + '</small>' : '') + '</div></li>';
+  }
+  function topVideos(o) {
+    var r = seeded(o.id), used = {}, rows = [];
+    for (var i = 0; i < 4; i++) {
+      var h; do { h = HANDLES[Math.floor(r() * HANDLES.length)]; } while (used[h]); used[h] = 1;
+      var views = Math.round((380000 - i * 70000) * (0.5 + r() * 0.6) / 100) * 100;
+      var sales = Math.round(views * (0.0006 + r() * 0.0008));
+      rows.push({ h: h, views: views, earned: earnings(o, views, sales) });
+    }
+    rows.sort(function (a, b) { return b.earned - a.earned; });
+    return rows;
   }
   function renderSheet() {
     var o = byId(openId), me = state.me, j = state.joined[o.id], q = qualifies(o);
-    var exViews = 20000, exSales = 10;
-    var h = '<div class="sheet-head">' + tile(o) + '<div><h2 id="sheet-title">' + esc(o.name) + '</h2><p>' + esc(o.what) + '</p></div>' +
+    var pct = Math.round(o.paid / o.total * 100);
+    var h = '<div class="sheet-head">' + logo(o, true) + '<div><h2 id="sheet-title">' + esc(o.name) + tick(o) + '</h2><p>' + esc(o.what) + '</p></div>' +
       '<button class="close" type="button" aria-label="Close">&times;</button></div><div class="sheet-body">';
-    h += '<div class="meta"><span>' + int.format(o.posted) + ' creators posting</span><span>' + usd0.format(o.budget) + ' left this month</span></div>';
+    h += '<div class="stat-row"><div><span>' + (o.sale.type === 'pct' ? 'Per sale' : 'Per ' + esc(o.sale.unit)) + '</span><b style="color:var(--accent)">' + esc(saleShort(o)) + '</b></div><div><span>Per 1K views</span><b>' + esc(o.views ? usd.format(o.views.rate) : 'None') + '</b></div><div><span>Videos</span><b>' + int.format(o.posted) + '</b></div></div>';
+    h += '<span class="budget"><span class="budget-top"><span><b>' + k(o.paid) + '</b> / ' + k(o.total) + ' paid out</span><span>' + usd0.format(o.total - o.paid) + ' left</span></span><span class="bar"><i style="width:' + pct + '%"></i></span></span>';
 
     if (j) {
-      h += '<div class="kit"><h3>Your link and code</h3><p>Put the code on screen or say it, and the link in your bio. Every sale through either one is yours.</p>' +
+      h += '<div class="block"><div class="kit"><h3>You\'ve joined. Here\'s your link and code</h3><p>Put the code on screen or say it, and the link in your bio. Every sale through either one is yours.</p>' +
         '<div class="copy-row"><div><span>Code</span><code>' + esc(j.code) + '</code></div><button class="btn btn-ghost btn-sm" type="button" data-copy="' + esc(j.code) + '" data-what="Code">Copy</button></div>' +
         '<div class="copy-row"><div><span>Link</span><code>' + esc(j.link) + '</code></div><button class="btn btn-ghost btn-sm" type="button" data-copy="https://' + esc(j.link) + '" data-what="Link">Copy</button></div>' +
-        '<ol class="steps"><li><div><b>Film it</b><small>Follow the checklist below. Keep it real; your own style works best.</small></div></li>' +
+        '<ol class="steps"><li><div><b>Film it</b><small>Follow the checklist below. Your own style works best.</small></div></li>' +
         '<li><div><b>Post it on ' + esc(me.platform) + '</b><small>Code on screen or in the caption, link in your bio, #ad in the caption.</small></div></li>' +
-        '<li><div><b>Paste your video link</b><small>We start counting views and sales right away.</small>' +
+        '<li><div><b>Submit your video link</b><small>We start counting views and sales right away.</small>' +
         '<form class="submit" id="submit-form" novalidate><label for="vid-url" class="visually-hidden">Video link</label>' +
         '<input id="vid-url" type="url" inputmode="url" placeholder="https://www.' + (me.platform === 'YouTube' ? 'youtube.com/shorts/…' : me.platform === 'Instagram' ? 'instagram.com/reel/…' : 'tiktok.com/@you/video/…') + '" autocomplete="off">' +
-        '<p class="field-err" id="vid-err"></p><button class="btn btn-green" type="submit">Submit video</button></form></div></li></ol></div>';
+        '<p class="field-err" id="vid-err"></p><button class="btn" type="submit">Submit video</button></form></div></li></ol></div></div>';
     }
 
     h += '<div class="block"><h3>What you earn</h3><div class="earn">' +
-      '<div class="earn-row"><span>Per sale</span><b>' + esc(saleLabel(o)) + (o.sale.type === 'pct' ? ' <small>(about ' + usd.format(perSale(o)) + ')</small>' : '') + '</b></div>' +
-      '<div class="earn-row"><span>Per 1,000 views</span><b>' + (o.views ? usd.format(o.views.rate) + ' <small>(up to ' + usd0.format(o.views.cap) + ' a video)</small>' : 'None, sales only') + '</b></div>' +
-      '<p class="ex">Example: a video with ' + int.format(exViews) + ' views and ' + exSales + ' sales pays <b>' + usd.format(earnings(o, exViews, exSales)) + '</b>.</p></div></div>';
-
-    h += '<div class="block"><h3>To qualify</h3><ul class="checks">' +
+      '<div class="earn-row"><span>Per sale</span><b>' + esc(saleLabel(o)) + (o.sale.type === 'pct' ? '<small>about ' + usd.format(perSale(o)) + ' a sale</small>' : '') + '</b></div>' +
+      '<div class="earn-row"><span>Per 1,000 views</span><b>' + (o.views ? usd.format(o.views.rate) + '<small>up to ' + usd0.format(o.views.cap) + ' a video</small>' : 'None, sales only') + '</b></div>' +
+      '<p class="ex">A video with 20,000 views and 10 sales pays <b>' + usd.format(earnings(o, 20000, 10)) + '</b>.</p></div></div>';
+    h += '<div class="block"><h3>Requirements</h3><ul class="checks">' +
       check(me ? me.followers >= o.min : null, minLabel(o), me ? 'You have ' + int.format(me.followers) : 'Checked when you connect your account') +
       check(me ? o.platforms.indexOf(me.platform) > -1 : null, 'Post on ' + o.platforms.join(', '), me ? 'You\'re connected on ' + me.platform : '') +
-      check(null, o.region === 'Anywhere' ? 'Open to creators anywhere' : 'Live in ' + o.region, 'You confirm this when you get your link') +
+      check(null, o.region === 'Anywhere' ? 'Open to creators anywhere' : 'Live in ' + o.region, 'You confirm this when you join') +
       check(null, '18 or older', '') + '</ul></div>';
-
     h += '<div class="block"><h3>Your video needs</h3><ul class="checks">' + o.musts.concat(BASE_MUSTS).map(function (m) { return check(null, esc(m), ''); }).join('') + '</ul></div>';
     h += '<div class="block"><h3>Ideas that work</h3><ul class="ideas">' + o.ideas.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="block"><h3>You also get</h3><div class="perk">' + esc(o.perk) + '</div></div>';
+    h += '<div class="block"><h3>Top videos this week</h3><ol class="tops">' + topVideos(o).map(function (v) { return '<li><div>' + esc(v.h) + '</div><span class="num">' + int.format(v.views) + ' views</span><b class="num">' + usd0.format(v.earned) + '</b></li>'; }).join('') + '</ol></div>';
     h += '</div>';
 
     if (!j) {
-      var label = 'Get my link and code', dis = '', foot = 'Free to join. No contract.';
-      if (!me) { label = 'Connect account to get my link'; foot = 'Takes about 10 seconds.'; }
-      else if (!q) { dis = ' disabled'; label = whyNot(o); foot = 'Try an offer marked "You qualify".'; }
-      h += '<div class="sheet-foot"><button class="btn btn-green" type="button" id="join-btn"' + dis + '>' + esc(label) + '</button><p>' + foot + '</p></div>';
+      var label = 'Join campaign', dis = '', foot = 'Free to join. No contract.';
+      if (!me) { label = 'Connect account to join'; foot = 'Takes about 10 seconds.'; }
+      else if (!q) { dis = ' disabled'; label = whyNot(o); foot = 'Try a campaign marked "You qualify".'; }
+      h += '<div class="sheet-foot"><button class="btn" type="button" id="join-btn"' + dis + '>' + esc(label) + '</button><p>' + foot + '</p></div>';
     }
     var s = $('sheet'); s.innerHTML = h;
-    s.querySelector('.close').onclick = function () { location.hash = 'offers'; };
-    Array.prototype.forEach.call(s.querySelectorAll('[data-copy]'), function (b) { b.onclick = function () { copy(b.dataset.copy, b.dataset.what); }; });
+    s.querySelector('.close').onclick = function () { location.hash = 'discover'; };
+    all('[data-copy]', s).forEach(function (b) { b.onclick = function () { copy(b.dataset.copy, b.dataset.what); }; });
     var jb = $('join-btn'); if (jb) jb.onclick = function () { if (!state.me) openModal(o.id); else join(o.id); };
     var f = $('submit-form'); if (f) f.onsubmit = function (e) { e.preventDefault(); submitVideo(o.id); };
   }
-
   function join(id) {
-    var o = byId(id), base = state.me.handle.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 10) || 'CREATOR';
+    var base = state.me.handle.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 10) || 'CREATOR';
     state.joined[id] = { code: base, link: 'plug.to/' + id + '/' + state.me.handle.replace(/^@/, '').toLowerCase() };
-    save(); renderSheet(); renderOffers();
+    save(); renderSheet(); renderDiscover();
     $('sheet').querySelector('.sheet-body').scrollTop = 0;
-    toast('You\'re in. Your link and code are ready.');
+    toast('Joined. Your link and code are ready.');
   }
-
   function submitVideo(id) {
     var input = $('vid-url'), err = $('vid-err'), v = input.value.trim();
     var ok = /^https?:\/\/(www\.|m\.|vm\.)?(tiktok\.com|instagram\.com|youtube\.com|youtu\.be)\/\S+/i.test(v);
-    if (!ok) {
-      input.setAttribute('aria-invalid', 'true');
-      err.textContent = 'Paste the full link to your post, starting with https://www.tiktok.com, instagram.com or youtube.com.';
-      input.focus(); return;
-    }
+    if (!ok) { input.setAttribute('aria-invalid', 'true'); err.textContent = 'Paste the full link to your post, starting with https://www.tiktok.com, instagram.com or youtube.com.'; input.focus(); return; }
     if (state.videos.some(function (x) { return x.url === v; })) { err.textContent = 'You already submitted this video.'; return; }
     state.videos.unshift({ id: Date.now(), offer: id, url: v, at: Date.now(), views: 0, sales: 0, checked: false });
-    save(); renderMe();
-    toast('Video submitted. Views start counting now.');
+    save(); renderMe(); toast('Video submitted. Views start counting now.');
     location.hash = 'videos';
   }
 
   // ---------- Connect modal ----------
-  function openModal(joinAfter) {
-    pendingJoin = joinAfter;
-    $('modal-scrim').hidden = false; $('modal').hidden = false;
-    $('handle').focus();
-  }
+  function openModal(joinAfter) { pendingJoin = joinAfter; $('modal-scrim').hidden = false; $('modal').hidden = false; $('handle').focus(); }
   function closeModal() { $('modal-scrim').hidden = true; $('modal').hidden = true; }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-platform]'), function (b) {
+  all('[data-platform]').forEach(function (b) {
     b.onclick = function () {
       var h = $('handle').value.trim().replace(/\s+/g, '') || 'yourname';
       if (h.charAt(0) !== '@') h = '@' + h;
-      var f = Math.max(0, parseInt($('followers').value, 10) || 0);
-      state.me = { handle: h, followers: f, platform: b.dataset.platform };
-      save(); closeModal(); renderMe(); renderOffers();
+      state.me = { handle: h, followers: Math.max(0, parseInt($('followers').value, 10) || 0), platform: b.dataset.platform };
+      save(); closeModal(); renderMe(); renderDiscover();
       toast('Connected ' + b.dataset.platform + ' as ' + h);
       if (pendingJoin) { var id = pendingJoin; pendingJoin = null; if (qualifies(byId(id))) join(id); else renderSheet(); }
       else if (openId) renderSheet();
@@ -563,65 +646,65 @@
   });
   $('modal-close').onclick = closeModal; $('modal-scrim').onclick = closeModal;
 
-  // ---------- Videos ----------
+  // ---------- My videos ----------
   function renderVideos() {
     var tv = 0, ts = 0, te = 0, earliest = null;
     state.videos.forEach(function (v) { var o = byId(v.offer); tv += v.views; ts += v.sales; te += earnings(o, v.views, v.sales); if (!earliest || v.at < earliest) earliest = v.at; });
     $('s-total').textContent = usd.format(te); $('s-views').textContent = int.format(tv); $('s-sales').textContent = int.format(ts);
     $('s-pending').textContent = state.videos.length ? 'Pays out Friday, ' + fmtDate(payDay(earliest)) : 'Nothing pending yet';
     if (!state.videos.length) {
-      $('vid-list').innerHTML = '<div class="empty"><b>No videos yet</b><p>Pick an offer, post your video, then paste its link to start tracking.</p><a class="btn" href="#offers">Browse offers</a></div>';
+      $('vid-list').innerHTML = '<div class="empty"><b>No videos yet</b><p>Join a campaign, post your video, then submit its link to start tracking.</p><a class="btn" href="#discover">Discover campaigns</a></div>';
       return;
     }
     $('vid-list').innerHTML = state.videos.map(function (v) {
       var o = byId(v.offer);
       var st = v.checked ? '<span class="badge badge-ok status live">Tracking</span>' : '<span class="badge badge-in status">Checking your post</span>';
-      return '<div class="vid">' + tile(o) + '<div><div class="vid-title"><b>' + esc(o.name) + '</b>' + st + '</div>' +
+      return '<div class="vid">' + logo(o) + '<div><div class="vid-title"><b>' + esc(o.name) + '</b>' + st + '</div>' +
         '<a class="vid-url" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.url) + '</a></div>' +
         '<div class="vid-nums"><div><span>Views</span><b class="num">' + int.format(v.views) + '</b></div><div><span>Sales</span><b class="num">' + int.format(v.sales) + '</b></div>' +
         '<div class="earned"><span>Earned</span><b class="num">' + usd.format(earnings(o, v.views, v.sales)) + '</b></div></div></div>';
     }).join('');
   }
-  // Simulated tracking while the page is open
   setInterval(function () {
     var changed = false;
     state.videos.forEach(function (v) {
       var age = (Date.now() - v.at) / 1000;
       if (!v.checked) { if (age > 3) { v.checked = true; changed = true; } return; }
-      var add = Math.round((700 + Math.random() * 1800) * Math.max(0.2, 1 / (1 + age / 600)));
-      v.views += add;
-      var expected = Math.floor(v.views * 0.001);
-      if (v.sales < expected && Math.random() < 0.6) v.sales += 1;
+      v.views += Math.round((700 + Math.random() * 1800) * Math.max(0.2, 1 / (1 + age / 600)));
+      if (v.sales < Math.floor(v.views * 0.001) && Math.random() < 0.6) v.sales += 1;
       changed = true;
     });
     if (changed) { save(); if (!$('view-videos').hidden) renderVideos(); }
   }, 1500);
 
+  // ---------- Controls ----------
   $('payout-btn').onclick = function () { toast('In the real app, you\'d add PayPal or your bank here.'); };
-  $('reset').onclick = function () {
-    state = { me: null, joined: {}, videos: [] }; save();
-    renderMe(); renderOffers(); renderVideos(); closeSheet(); location.hash = 'offers'; toast('Demo reset');
-  };
-  $('only-qual').onchange = function () { onlyQual = this.checked; renderOffers(); };
+  $('reset').onclick = function () { state = { me: null, joined: {}, videos: [] }; save(); renderMe(); renderDiscover(); renderVideos(); closeSheet(); location.hash = 'discover'; toast('Demo reset'); };
+  $('only-qual').onchange = function () { onlyQual = this.checked; renderGrid(); };
+  $('sort').onchange = function () { sortBy = this.value; renderGrid(); };
+  $('q').oninput = function () { query = this.value.trim(); if (location.hash === '#videos') location.hash = 'discover'; renderGrid(); };
+  $('new-prev').onclick = function () { $('new').scrollBy({ left: -260, behavior: 'smooth' }); };
+  $('new-next').onclick = function () { $('new').scrollBy({ left: 260, behavior: 'smooth' }); };
 
   // ---------- Routing ----------
+  function setCurrent(el, on) { if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); }
   function route() {
-    var h = location.hash.replace(/^#/, '') || 'offers';
+    var h = location.hash.replace(/^#/, '') || 'discover';
+    if (h.indexOf('offer/') === 0) { location.replace('#c/' + h.slice(6)); return; }
     var isVideos = h === 'videos';
-    $('view-offers').hidden = isVideos; $('view-videos').hidden = !isVideos;
-    $('nav-offers').toggleAttribute('aria-current', !isVideos); if (!isVideos) $('nav-offers').setAttribute('aria-current', 'page');
-    $('nav-videos').toggleAttribute('aria-current', isVideos); if (isVideos) $('nav-videos').setAttribute('aria-current', 'page');
-    if (h.indexOf('offer/') === 0) openSheet(h.slice(6)); else closeSheet();
+    $('view-discover').hidden = isVideos; $('view-videos').hidden = !isVideos;
+    setCurrent($('nav-discover'), !isVideos); setCurrent($('nav-videos'), isVideos);
+    if (h.indexOf('c/') === 0) openSheet(h.slice(2)); else closeSheet();
     if (isVideos) { renderVideos(); window.scrollTo(0, 0); }
   }
   window.addEventListener('hashchange', route);
-  $('scrim').onclick = function () { location.hash = 'offers'; };
+  $('scrim').onclick = function () { location.hash = 'discover'; };
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (!$('modal').hidden) closeModal(); else if (openId) location.hash = 'offers';
+    if (!$('modal').hidden) closeModal(); else if (openId) location.hash = 'discover';
   });
 
-  renderMe(); renderChips(); renderOffers(); route();
+  renderMe(); renderChips(); renderDiscover(); route();
 })();
 </script>
 </body>
