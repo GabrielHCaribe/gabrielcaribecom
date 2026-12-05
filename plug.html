@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plug — get paid to post about things you'd buy</title>
+<meta name="description" content="Post a video about a product or company. Earn a cut of every sale it drives, plus a bonus for views.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F3BFF'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23FFE45C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cobalt: #1F3BFF;
+    --cobalt-deep: #1328C9;
+    --paper: #F4F6FF;
+    --white: #FFFFFF;
+    --ink: #000000;
+    --muted: #4A4F6B;
+    --pink: #FF8AD8;
+    --lemon: #FFE45C;
+    --line: #D5DAF2;
+    --font: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-optical-sizing: auto;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font: 600 1rem/1 var(--font);
+    padding: 15px 22px; border-radius: 999px; border: 2px solid var(--ink);
+    text-decoration: none; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-solid { background: var(--ink); color: var(--white); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cobalt); }
+  .btn:active { transform: none; box-shadow: none; }
+
+  /* Header */
+  .top { padding: 22px 0; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; text-decoration: none; }
+  .logo-mark { width: 30px; height: 30px; border-radius: 9px; background: var(--cobalt); display: grid; place-items: center; }
+  .logo-mark::after { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--lemon); }
+  .top nav { display: flex; align-items: center; gap: 26px; }
+  .top nav a.plain { text-decoration: none; font-weight: 500; color: var(--muted); }
+  .top nav a.plain:hover { color: var(--ink); }
+  .top .btn { padding: 11px 18px; }
+
+  /* Hero */
+  .hero { padding: 40px 0 90px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  .hero h1 {
+    font-weight: 800; font-stretch: 78%;
+    font-size: clamp(3rem, 7.4vw, 6.4rem); line-height: 0.92; letter-spacing: -0.035em;
+    margin: 0 0 26px;
+  }
+  .hero h1 .strike { position: relative; white-space: nowrap; }
+  .hero-sub { font-size: 1.25rem; color: var(--muted); max-width: 34ch; margin: 0 0 34px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { margin-top: 22px; font-size: .95rem; color: var(--muted); }
+
+  /* Phone + payout stub */
+  .stage { position: relative; justify-self: center; width: min(360px, 100%); }
+  .phone {
+    position: relative; aspect-ratio: 9 / 17.5; border-radius: 38px; border: 10px solid var(--ink);
+    background: radial-gradient(120% 70% at 30% 20%, #6E86FF 0%, var(--cobalt) 45%, #0A1A9E 100%);
+    overflow: hidden; color: var(--white);
+  }
+  .phone::before {
+    content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 22px; border-radius: 20px; background: var(--ink); z-index: 3;
+  }
+  .product {
+    position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) rotate(-8deg);
+    width: 52%; aspect-ratio: 1.6; border-radius: 60px; background: var(--pink);
+    box-shadow: inset 0 -14px 0 rgba(0,0,0,.12);
+  }
+  .product::before, .product::after {
+    content: ""; position: absolute; top: 34%; width: 26%; height: 30%; border-radius: 40px; background: var(--ink); opacity: .85;
+  }
+  .product::before { left: 16%; } .product::after { right: 16%; }
+  .rail { position: absolute; right: 12px; bottom: 110px; display: grid; gap: 16px; justify-items: center; font-size: .75rem; font-weight: 600; }
+  .rail span { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.22); display: block; }
+  .caption { position: absolute; left: 16px; right: 64px; bottom: 22px; }
+  .caption .handle { font-weight: 700; margin-bottom: 4px; }
+  .caption p { margin: 0 0 10px; font-size: .9rem; line-height: 1.35; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; background: var(--white); color: var(--ink);
+    border-radius: 10px; padding: 7px 10px; font-size: .8rem; font-weight: 600;
+  }
+  .tag i { width: 18px; height: 18px; border-radius: 5px; background: var(--pink); display: block; }
+
+  .stub {
+    position: absolute; left: -72px; bottom: 26%; width: 236px;
+    background: var(--lemon); border: 2px solid var(--ink); border-radius: 16px;
+    padding: 16px 18px 18px; transform: rotate(-3deg); box-shadow: 6px 6px 0 var(--ink); z-index: 4;
+  }
+  .stub-title { font-weight: 700; font-size: .95rem; margin: 0 0 10px; }
+  .stub-row { display: flex; justify-content: space-between; gap: 10px; font-size: .9rem; padding: 5px 0; border-bottom: 1.5px dashed rgba(0,0,0,.35); }
+  .stub-row span:first-child { color: #3A3A3A; }
+  .stub-total { white-space: nowrap; gap: 10px; display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; }
+  .stub-total b { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; font-stretch: 85%; }
+
+  /* Sections */
+  section { padding: 96px 0; }
+  .sec-head { max-width: 720px; margin-bottom: 52px; }
+  h2 { font-weight: 800; font-stretch: 82%; font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 18px; }
+  .sec-head p { color: var(--muted); font-size: 1.2rem; margin: 0; max-width: 56ch; }
+
+  /* Two sides */
+  .sides { background: var(--white); border-block: 2px solid var(--ink); }
+  .switch { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; padding: 4px; margin-bottom: 44px; background: var(--paper); }
+  .switch button {
+    font: 600 1rem/1 var(--font); border: 0; background: transparent; color: var(--ink);
+    padding: 12px 20px; border-radius: 999px; cursor: pointer;
+  }
+  .switch button[aria-selected="true"] { background: var(--cobalt); color: var(--white); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: step; }
+  .steps li { padding: 0 32px 0 0; counter-increment: step; }
+  .steps li + li { padding-left: 32px; border-left: 2px solid var(--line); }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: var(--lemon); font-weight: 800; font-size: 1.2rem; margin-bottom: 22px;
+  }
+  .steps h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 10px; font-weight: 700; }
+  .steps p { margin: 0; color: var(--muted); max-width: 32ch; }
+  [hidden] { display: none !important; }
+
+  /* Board */
+  .board { border: 2px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--white); }
+  .board-row {
+    display: grid; grid-template-columns: 56px 1.4fr 1fr 1fr auto; gap: 20px; align-items: center;
+    padding: 18px 24px; border-top: 1.5px solid var(--line);
+  }
+  .board-row:first-child { border-top: 0; }
+  .board-head { background: var(--paper); font-size: .9rem; color: var(--muted); font-weight: 600; padding-block: 12px; }
+  .swatch { width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--ink); }
+  .co b { display: block; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .co span { color: var(--muted); font-size: .92rem; }
+  .rate { font-weight: 700; font-size: 1.15rem; }
+  .rate small { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .board-row .btn { padding: 10px 16px; font-size: .92rem; }
+
+  /* Calculator */
+  .calc { background: var(--cobalt); color: var(--white); }
+  .calc .sec-head p { color: #D5DCFF; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .field { margin-bottom: 30px; }
+  .field-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-weight: 600; }
+  .field-top output { font-size: 1.25rem; font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--lemon); height: 28px; }
+  .result {
+    background: var(--lemon); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px;
+    padding: 30px; box-shadow: 8px 8px 0 var(--ink);
+  }
+  .result-line { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1.5px dashed rgba(0,0,0,.35); }
+  .result-total { padding-top: 18px; }
+  .result-total span { display: block; font-weight: 600; }
+  .result-total b { display: block; font-size: clamp(3rem, 7vw, 4.6rem); font-weight: 800; font-stretch: 80%; letter-spacing: -0.04em; line-height: 1; margin-top: 6px; }
+  .result .fine { font-size: .88rem; color: #3A3A3A; margin: 16px 0 0; }
+
+  /* Companies */
+  .co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .points { margin: 0; padding: 0; list-style: none; }
+  .points li { padding: 22px 0; border-top: 2px solid var(--ink); }
+  .points li:last-child { border-bottom: 2px solid var(--ink); }
+  .points b { display: block; font-size: 1.3rem; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .points span { color: var(--muted); }
+  .split {
+    background: var(--white); border: 2px solid var(--ink); border-radius: 22px; padding: 28px;
+  }
+  .split h3 { margin: 0 0 4px; font-size: 1.3rem; }
+  .split > p { margin: 0 0 22px; color: var(--muted); }
+  .bar { display: flex; height: 54px; border-radius: 12px; overflow: hidden; border: 2px solid var(--ink); }
+  .bar div { display: grid; place-items: center; font-weight: 700; font-size: .95rem; }
+  .bar .b1 { background: var(--paper); flex: 0 0 60%; }
+  .bar .b2 { background: var(--lemon); flex: 0 0 34%; border-left: 2px solid var(--ink); }
+  .bar .b3 { background: var(--pink); flex: 0 0 6%; border-left: 2px solid var(--ink); }
+  .legend { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; font-size: .95rem; }
+  .legend li { display: flex; justify-content: space-between; gap: 12px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; border: 1.5px solid var(--ink); margin-right: 8px; vertical-align: -1px; }
+
+  /* Join */
+  .join { padding-bottom: 120px; }
+  .join-card {
+    background: var(--ink); color: var(--white); border-radius: 32px; padding: clamp(32px, 6vw, 72px);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end;
+  }
+  .join-card h2 { color: var(--white); margin: 0; }
+  .join-card p { color: #B9BED8; margin: 16px 0 0; max-width: 40ch; }
+  form { display: grid; gap: 12px; }
+  .roles { display: flex; gap: 8px; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+  .roles legend { font-weight: 600; margin-bottom: 10px; padding: 0; }
+  .roles label { cursor: pointer; }
+  .roles input { position: absolute; opacity: 0; pointer-events: none; }
+  .roles span { display: inline-block; padding: 10px 16px; border-radius: 999px; border: 2px solid #4B4F66; font-weight: 600; }
+  .roles input:checked + span { background: var(--lemon); color: var(--ink); border-color: var(--lemon); }
+  .roles input:focus-visible + span { outline: 3px solid var(--pink); outline-offset: 2px; }
+  .email-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .email-row input {
+    flex: 1 1 220px; font: 500 1.05rem var(--font); padding: 15px 18px; border-radius: 999px;
+    border: 2px solid #4B4F66; background: transparent; color: var(--white);
+  }
+  .email-row input::placeholder { color: #8E93AD; }
+  .email-row .btn { background: var(--lemon); color: var(--ink); border-color: var(--lemon); }
+  .email-row .btn:hover { box-shadow: 4px 4px 0 var(--pink); }
+  .form-msg { min-height: 1.5em; margin: 4px 0 0; font-weight: 600; }
+  .form-msg.ok { color: var(--lemon); }
+  .form-msg.err { color: var(--pink); }
+
+  footer { padding: 0 0 40px; color: var(--muted); font-size: .92rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Load moment: the stub drops in, then counts up */
+  @media (prefers-reduced-motion: no-preference) {
+    .stub { animation: drop .7s cubic-bezier(.2,1.4,.4,1) .35s both; }
+    @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(-12deg); } to { opacity: 1; transform: rotate(-3deg); } }
+    @media (max-width: 720px) { @keyframes drop { from { opacity: 0; transform: translateY(-30px) rotate(-8deg); } to { opacity: 1; transform: rotate(-2deg); } } }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero .wrap, .calc-grid, .co-grid, .join-card { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 64px; }
+    .stage { width: min(320px, 78%); }
+    .stub { left: -28%; }
+    .board-row { grid-template-columns: 48px 1fr auto; }
+    .board-head { display: none !important; }
+    .board-row { grid-template-columns: 48px 1fr; row-gap: 10px; }
+    .board-row .rate, .board-row .btn { grid-column: 2; }
+    .board-row .btn { justify-self: start; }
+  }
+  @media (max-width: 720px) {
+    section { padding: 72px 0; }
+    .top nav a.plain { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 36px; }
+    .steps li, .steps li + li { padding: 0; border-left: 0; }
+    .stub { position: relative; left: auto; bottom: auto; width: 88%; margin: -18px auto 0; }
+    .stub-total b { font-size: 1.8rem; }
+    .stub { transform: rotate(-2deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Plug home"><span class="logo-mark" aria-hidden="true"></span>plug</a>
+    <nav aria-label="Main">
+      <a class="plain" href="#how">How it works</a>
+      <a class="plain" href="#offers">Live offers</a>
+      <a class="plain" href="#companies">For companies</a>
+      <a class="btn btn-solid" href="#join">Join the waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Post about stuff you'd buy. Get paid when people buy it.</h1>
+        <p class="hero-sub">Pick a company, film a video on your own TikTok, Reels or Shorts, and earn a cut of every sale it drives, plus a bonus for views.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-solid" href="#join" data-role="creator">Start posting</a>
+          <a class="btn btn-ghost" href="#join" data-role="company">List your company</a>
+        </div>
+        <p class="hero-note">No follower minimum. Your first video can go live today.</p>
+      </div>
+
+      <div class="stage" aria-label="Example: a creator's video and what it earned">
+        <div class="phone" aria-hidden="true">
+          <div class="product"></div>
+          <div class="rail"><span></span>48.2K<span></span>1.9K<span></span>312</div>
+          <div class="caption">
+            <div class="handle">@maya.tries</div>
+            <p>ok this sleep mask actually blocks everything. 3 weeks in and I'm not going back</p>
+            <span class="tag"><i></i>Halo Sleep: 15% off, code MAYA</span>
+          </div>
+        </div>
+        <div class="stub" role="group" aria-label="Payout for this video">
+          <p class="stub-title">This video, so far</p>
+          <div class="stub-row"><span>Views</span><span class="num" data-count="48210" data-format="int">48,210</span></div>
+          <div class="stub-row"><span>Sales tracked</span><span class="num" data-count="37" data-format="int">37</span></div>
+          <div class="stub-row"><span>Sales cut</span><span class="num" data-count="155.40" data-format="usd">$155.40</span></div>
+          <div class="stub-row"><span>View bonus</span><span class="num" data-count="24.11" data-format="usd">$24.11</span></div>
+          <div class="stub-total"><span>You earn</span><b class="num" data-count="179.51" data-format="usd">$179.51</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sides" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="how-title">Two sides, one link</h2>
+        <p>Every creator gets their own link and code for each company. When someone buys through it, the sale is tied to the video that sent them.</p>
+      </div>
+      <div class="switch" role="tablist" aria-label="Choose your side">
+        <button role="tab" id="tab-creator" aria-selected="true" aria-controls="panel-creator">I make videos</button>
+        <button role="tab" id="tab-company" aria-selected="false" aria-controls="panel-company" tabindex="-1">I run a company</button>
+      </div>
+
+      <ol class="steps" id="panel-creator" role="tabpanel" aria-labelledby="tab-creator">
+        <li><h3>Pick something you'd actually use</h3><p>Browse live offers. Each one shows its commission, its view rate and what it sells.</p></li>
+        <li><h3>Post on your own account</h3><p>Film it your way and add your Plug link or code. You keep the video and the followers.</p></li>
+        <li><h3>Get paid every week</h3><p>Sales and views are checked automatically, then paid to your bank or PayPal.</p></li>
+      </ol>
+
+      <ol class="steps" id="panel-company" role="tabpanel" aria-labelledby="tab-company" hidden>
+        <li><h3>Set your offer</h3><p>Choose a commission per sale and an optional rate per 1,000 views, with a monthly cap.</p></li>
+        <li><h3>Creators post the same day</h3><p>Anyone can pick up your offer and post. You can hide any video from your offer at any time.</p></li>
+        <li><h3>Pay only for results</h3><p>You're billed for tracked sales and verified views. No retainers, no posting fees.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="offers" aria-labelledby="offers-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="offers-title">Live offers</h2>
+        <p>A sample of what the board looks like. Companies set their own rates.</p>
+      </div>
+      <div class="board" role="table" aria-label="Sample offers">
+        <div class="board-row board-head" role="row">
+          <span role="columnheader"></span><span role="columnheader">Company</span><span role="columnheader">Per sale</span><span role="columnheader" class="h-view">Per 1,000 views</span><span role="columnheader"></span>
+        </div>
+        <div class="board-row" role="row">
+          <span class="swatch" style="background:var(--pink)" role="cell" aria-hidden="true"></span>
+          <div class="co" role="cell"><b>Halo Sleep</b><span>Blackout sleep masks</span></div>
+          <div class="rate" role="cell">15%<small>avg. order $42</small></div>
+          <div class="rate rate-view" role="cell">$0.50<small>up to $500 a video</small></div>
+          <a class="btn btn-ghost" href="#join" data-role="creator" role="cell">Post for Halo</a>
+        </div>
+        <div class="board-row" role="row">
+          <span class="swatch" style="background:var(--lemon)" role="cell" aria-hidden="true"></span>
+          <div class="co" role="cell"><b>Ledgerly</b><span>Budgeting app, free trial</span></div>
+          <div class="rate" role="cell">$18<small>per paid signup</small></div>
+          <div class="rate rate-view" role="cell">$0.30<small>up to $300 a video</small></div>
+          <a class="btn btn-ghost" href="#join" data-role="creator" role="cell">Post for Ledgerly</a>
+        </div>
+        <div class="board-row" role="row">
+          <span class="swatch" style="background:#7FE3B5" role="cell" aria-hidden="true"></span>
+          <div class="co" role="cell"><b>Fernway</b><span>Plant-based protein</span></div>
+          <div class="rate" role="cell">20%<small>avg. order $55</small></div>
+          <div class="rate rate-view" role="cell">$0.40<small>up to $400 a video</small></div>
+          <a class="btn btn-ghost" href="#join" data-role="creator" role="cell">Post for Fernway</a>
+        </div>
+        <div class="board-row" role="row">
+          <span class="swatch" style="background:#9DB0FF" role="cell" aria-hidden="true"></span>
+          <div class="co" role="cell"><b>Northlane Tutors</b><span>Online exam prep</span></div>
+          <div class="rate" role="cell">$35<small>per booked student</small></div>
+          <div class="rate rate-view" role="cell">None<small>sales only</small></div>
+          <a class="btn btn-ghost" href="#join" data-role="creator" role="cell">Post for Northlane</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" aria-labelledby="calc-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="calc-title">What one video could pay</h2>
+        <p>Drag the sliders. Sales pay the most; views keep paying while you wait for them.</p>
+      </div>
+      <div class="calc-grid">
+        <form id="calc" onsubmit="return false" aria-label="Earnings calculator">
+          <div class="field">
+            <div class="field-top"><label for="views">Views</label><output id="views-out" for="views" class="num">50,000</output></div>
+            <input type="range" id="views" min="1000" max="1000000" step="1000" value="50000">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="conv">Viewers who buy</label><output id="conv-out" for="conv" class="num">0.08%</output></div>
+            <input type="range" id="conv" min="0.01" max="0.5" step="0.01" value="0.08">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="aov">Average order</label><output id="aov-out" for="aov" class="num">$45</output></div>
+            <input type="range" id="aov" min="10" max="200" step="5" value="45">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="comm">Your commission</label><output id="comm-out" for="comm" class="num">15%</output></div>
+            <input type="range" id="comm" min="5" max="40" step="1" value="15">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="cpm">View rate per 1,000</label><output id="cpm-out" for="cpm" class="num">$0.50</output></div>
+            <input type="range" id="cpm" min="0" max="2" step="0.05" value="0.5">
+          </div>
+        </form>
+        <div class="result" aria-live="polite">
+          <div class="result-line"><span>Sales</span><span class="num" id="r-sales">40</span></div>
+          <div class="result-line"><span>From sales</span><span class="num" id="r-comm">$270.00</span></div>
+          <div class="result-line"><span>From views</span><span class="num" id="r-views">$25.00</span></div>
+          <div class="result-total"><span>You'd earn</span><b class="num" id="r-total">$295.00</b></div>
+          <p class="fine">An estimate, not a promise. Real payouts depend on each company's rates and caps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="companies" aria-labelledby="co-title">
+    <div class="wrap co-grid">
+      <div>
+        <div class="sec-head">
+          <h2 id="co-title">For companies: pay for sales, not posts</h2>
+          <p>Sign up the way a streamer starts a campaign. Set a rate, add a budget, and creators start posting.</p>
+        </div>
+        <ul class="points">
+          <li><b>Hundreds of videos, not one influencer</b><span>Your offer is open to every creator on Plug, so you get many small bets instead of one big fee.</span></li>
+          <li><b>You set the price</b><span>Commission per sale, an optional rate per 1,000 views, and a monthly cap you can change any time.</span></li>
+          <li><b>Every sale has a name on it</b><span>Links, codes and a checkout question tie each sale to the creator and video behind it.</span></li>
+          <li><b>Bots don't get paid</b><span>Views are verified before payout, and earnings are held for 7 days so refunds and fakes come off first.</span></li>
+        </ul>
+      </div>
+      <div class="split" aria-labelledby="split-title">
+        <h3 id="split-title">Where $100 of spend goes</h3>
+        <p>Example for a company paying on sales and views.</p>
+        <div class="bar" aria-hidden="true">
+          <div class="b1">$60</div><div class="b2">$34</div><div class="b3"></div>
+        </div>
+        <ul class="legend">
+          <li><span><i style="background:var(--paper)"></i>Creator, from sales</span><b class="num">$60</b></li>
+          <li><span><i style="background:var(--lemon)"></i>Creator, from views</span><b class="num">$34</b></li>
+          <li><span><i style="background:var(--pink)"></i>Plug fee</span><b class="num">$6</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-title">
+    <div class="wrap">
+      <div class="join-card">
+        <div>
+          <h2 id="join-title">Get in early</h2>
+          <p>We're opening Plug to a small group of creators and companies first. Leave your email and we'll reach out.</p>
+        </div>
+        <form id="waitlist" novalidate>
+          <fieldset class="roles">
+            <legend>I want to</legend>
+            <label><input type="radio" name="role" value="creator" checked><span>Post videos</span></label>
+            <label><input type="radio" name="role" value="company"><span>List my company</span></label>
+          </fieldset>
+          <div class="email-row">
+            <label for="email" class="visually-hidden">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button class="btn" type="submit">Join the waitlist</button>
+          </div>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plug is a concept demo. Companies shown are fictional.</span>
+    <span>&copy; 2026 Plug</span>
+  </div>
+</footer>
+
+<style>
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+(function () {
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var int = new Intl.NumberFormat('en-US');
+  function fmt(v, kind) { return kind === 'usd' ? usd.format(v) : int.format(Math.round(v)); }
+
+  // Hero stub counts up once on load
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var els = document.querySelectorAll('[data-count]');
+    var start = null, dur = 1600, delay = 900;
+    els.forEach(function (el) { el.textContent = fmt(0, el.dataset.format); });
+    setTimeout(function () {
+      requestAnimationFrame(function step(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+        els.forEach(function (el) { el.textContent = fmt(parseFloat(el.dataset.count) * e, el.dataset.format); });
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, delay);
+  }
+
+  // Side switcher
+  var tabs = document.querySelectorAll('[role="tab"]');
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        select(n); n.focus();
+      }
+    });
+  });
+
+  // Calculator
+  var ids = ['views', 'conv', 'aov', 'comm', 'cpm'];
+  var inp = {}; ids.forEach(function (id) { inp[id] = document.getElementById(id); });
+  function calc() {
+    var v = +inp.views.value, c = +inp.conv.value, a = +inp.aov.value, m = +inp.comm.value, r = +inp.cpm.value;
+    var sales = Math.round(v * c / 100);
+    var fromSales = sales * a * m / 100;
+    var fromViews = v / 1000 * r;
+    document.getElementById('views-out').textContent = int.format(v);
+    document.getElementById('conv-out').textContent = c.toFixed(2) + '%';
+    document.getElementById('aov-out').textContent = '$' + a;
+    document.getElementById('comm-out').textContent = m + '%';
+    document.getElementById('cpm-out').textContent = usd.format(r);
+    document.getElementById('r-sales').textContent = int.format(sales);
+    document.getElementById('r-comm').textContent = usd.format(fromSales);
+    document.getElementById('r-views').textContent = usd.format(fromViews);
+    document.getElementById('r-total').textContent = usd.format(fromSales + fromViews);
+  }
+  ids.forEach(function (id) { inp[id].addEventListener('input', calc); });
+  calc();
+
+  // CTAs preselect the waitlist role
+  document.querySelectorAll('[data-role]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var r = document.querySelector('input[name="role"][value="' + a.dataset.role + '"]');
+      if (r) r.checked = true;
+    });
+  });
+
+  // Waitlist (demo only: nothing is sent or stored)
+  var form = document.getElementById('waitlist'), msg = document.getElementById('form-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email');
+    if (!email.value || !email.checkValidity()) {
+      msg.className = 'form-msg err';
+      msg.textContent = 'Enter an email address like name@example.com.';
+      email.focus();
+      return;
+    }
+    var role = form.querySelector('input[name="role"]:checked').value;
+    msg.className = 'form-msg ok';
+    msg.textContent = role === 'company'
+      ? "You're on the list. We'll email you to set up your company's first offer."
+      : "You're on the list. We'll email you when you can post your first video.";
+    email.value = '';
+  });
+})();
+</script>
+</body>
+</html>
