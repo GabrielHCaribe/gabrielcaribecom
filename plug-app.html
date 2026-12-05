@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plug for creators — pick an offer, post, get paid</title>
+<meta name="description" content="Browse offers, get your link and code, post on your own account and track what you earn.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2313795B'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23DFF2E8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F7FA;
+    --white: #FFFFFF;
+    --ink: #17171C;
+    --muted: #5C5E6E;
+    --line: #E3E4EC;
+    --accent: #13795B;
+    --accent-dark: #0B5A43;
+    --mint: #DFF2E8;
+    --peach: #FFE1CF;
+    --sky: #DCE8FF;
+    --butter: #FFF1C2;
+    --lilac: #ECE3FF;
+    --rose: #FFDDE4;
+    --warn: #B4541A;
+    --font: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: var(--font); font-size: 1rem; line-height: 1.5; color: var(--ink); background: var(--bg); }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  [hidden] { display: none !important; }
+
+  /* Demo switcher */
+  .demo-bar { background: var(--ink); color: #C9CAD6; font-size: .88rem; }
+  .demo-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; }
+  .demo-tabs { display: flex; gap: 4px; background: #2A2A33; border-radius: 999px; padding: 3px; }
+  .demo-tabs a { text-decoration: none; padding: 6px 14px; border-radius: 999px; font-weight: 600; color: #C9CAD6; }
+  .demo-tabs a[aria-current="page"] { background: var(--white); color: var(--ink); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 600; font-size: 1rem; line-height: 1;
+    padding: 14px 20px; border-radius: 999px; border: 2px solid var(--ink);
+    background: var(--ink); color: var(--white); cursor: pointer; text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--accent); }
+  .btn:active { transform: none; box-shadow: none; }
+  .btn-ghost { background: var(--white); color: var(--ink); }
+  .btn-green { background: var(--accent); border-color: var(--accent); }
+  .btn-green:hover { box-shadow: 3px 3px 0 var(--ink); }
+  .btn-sm { padding: 10px 14px; font-size: .92rem; }
+  .btn[disabled] { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* App header */
+  .app-top { background: var(--white); border-bottom: 1.5px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  .app-top .wrap { display: flex; align-items: center; gap: 20px; height: 66px; }
+  .logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
+  .logo small { font-weight: 500; font-size: .95rem; color: var(--muted); letter-spacing: 0; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+  .logo-mark::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--mint); }
+  .app-nav { display: flex; gap: 4px; margin-left: 8px; }
+  .app-nav a { text-decoration: none; padding: 9px 14px; border-radius: 10px; font-weight: 600; color: var(--muted); display: inline-flex; gap: 8px; align-items: center; }
+  .app-nav a[aria-current="page"] { background: var(--mint); color: var(--accent-dark); }
+  .count { background: var(--accent); color: var(--white); font-size: .75rem; border-radius: 999px; padding: 2px 7px; }
+  .me { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .me-chip { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 14px 5px 5px; font-size: .92rem; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--peach); display: grid; place-items: center; font-weight: 800; }
+  .me-chip b { display: block; line-height: 1.1; }
+  .me-chip span { color: var(--muted); font-size: .82rem; }
+
+  main { padding: 36px 0 120px; }
+  h1 { font-weight: 800; font-stretch: 85%; font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .lead { color: var(--muted); font-size: 1.1rem; margin: 0; max-width: 60ch; }
+
+  /* How strip */
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; margin: 26px 0 30px; counter-reset: s; }
+  .how li { counter-increment: s; display: flex; gap: 12px; align-items: center; background: var(--white); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
+  .how li::before { content: counter(s); flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--mint); color: var(--accent-dark); display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+  .how li span { font-weight: 400; color: var(--muted); display: block; font-size: .88rem; }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .chip { border: 1.5px solid var(--line); background: var(--white); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: .92rem; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .toggle { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .92rem; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .toggle.off { color: var(--muted); cursor: default; }
+
+  /* Offer list */
+  .offers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .offer {
+    display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start;
+    text-align: left; width: 100%; background: var(--white); border: 1.5px solid var(--line); border-radius: 18px;
+    padding: 18px; cursor: pointer; transition: border-color .12s ease;
+  }
+  .offer:hover { border-color: var(--ink); }
+  .tile { width: 56px; height: 56px; border-radius: 15px; display: grid; place-items: center; font-weight: 800; font-size: 1.5rem; border: 1.5px solid rgba(0,0,0,.08); }
+  .offer-name { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .offer-name b { font-size: 1.15rem; letter-spacing: -0.01em; }
+  .offer-body { display: block; }
+  .offer-what { display: block; color: var(--muted); font-size: .93rem; margin: 2px 0 12px; }
+  .pay { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .95rem; }
+  .pay strong { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .pay .sep { color: var(--line); }
+  .req { margin-top: 12px; font-size: .88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 3px 10px; font-weight: 600; font-size: .8rem; white-space: nowrap; }
+  .badge-ok { background: var(--mint); color: var(--accent-dark); }
+  .badge-no { background: var(--peach); color: var(--warn); }
+  .badge-in { background: var(--sky); color: #23408F; }
+  .empty { background: var(--white); border: 1.5px dashed var(--line); border-radius: 18px; padding: 40px 24px; text-align: center; }
+  .empty p { color: var(--muted); margin: 6px 0 18px; }
+
+  /* Sheet */
+  .scrim { position: fixed; inset: 0; background: rgba(23,23,28,.42); z-index: 40; }
+  .sheet {
+    position: fixed; z-index: 41; top: 0; right: 0; bottom: 0; width: min(540px, 100%);
+    background: var(--white); display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(23,23,28,.15);
+  }
+  .sheet-head { display: flex; gap: 14px; align-items: center; padding: 18px 20px; border-bottom: 1.5px solid var(--line); }
+  .sheet-head h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1.1; }
+  .sheet-head p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+  .close { margin-left: auto; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); cursor: pointer; font-size: 1.3rem; line-height: 1; }
+  .sheet-body { overflow-y: auto; padding: 22px 20px 30px; flex: 1; }
+  .sheet-foot { border-top: 1.5px solid var(--line); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); background: var(--white); }
+  .sheet-foot .btn { width: 100%; }
+  .sheet-foot p { margin: 8px 0 0; font-size: .85rem; color: var(--muted); text-align: center; }
+  .block { margin-bottom: 26px; }
+  .block h3 { font-size: 1.05rem; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .earn { background: var(--mint); border-radius: 16px; padding: 16px 18px; }
+  .earn-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1.5px dashed rgba(11,90,67,.25); }
+  .earn-row:last-of-type { border-bottom: 0; }
+  .earn-row b { font-weight: 800; text-align: right; }
+  .earn-row b small { display: block; font-weight: 400; font-size: .85rem; }
+  .earn .ex { margin: 10px 0 0; font-size: .9rem; color: var(--accent-dark); }
+  .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checks li { display: flex; gap: 10px; align-items: flex-start; }
+  .mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 800; margin-top: 1px; background: var(--bg); border: 1.5px solid var(--line); color: var(--muted); }
+  .mark.ok { background: var(--accent); border-color: var(--accent); color: var(--white); }
+  .mark.no { background: var(--peach); border-color: var(--peach); color: var(--warn); }
+  .checks small { display: block; color: var(--muted); font-size: .85rem; }
+  .ideas { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+  .perk { display: flex; gap: 12px; align-items: center; background: var(--butter); border-radius: 14px; padding: 12px 14px; font-weight: 600; }
+  .perk::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: #E2B100; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: .88rem; margin: -6px 0 22px; }
+
+  /* Kit */
+  .kit { border: 2px solid var(--ink); border-radius: 18px; padding: 18px; margin-bottom: 26px; }
+  .kit h3 { margin: 0 0 4px; font-size: 1.2rem; }
+  .kit > p { margin: 0 0 14px; color: var(--muted); font-size: .93rem; }
+  .copy-row { display: flex; align-items: center; gap: 10px; background: var(--bg); border-radius: 12px; padding: 10px 10px 10px 14px; margin-bottom: 8px; }
+  .copy-row span { font-size: .8rem; color: var(--muted); display: block; }
+  .copy-row code { font-family: var(--font); font-weight: 800; font-size: 1.1rem; letter-spacing: .01em; word-break: break-all; }
+  .copy-row .btn { margin-left: auto; flex: none; }
+  .steps { list-style: none; counter-reset: k; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; }
+  .steps li { counter-increment: k; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+  .steps li::before { content: counter(k); width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: .85rem; }
+  .steps b { display: block; }
+  .steps small { color: var(--muted); font-size: .88rem; }
+  .submit { display: grid; gap: 8px; margin-top: 4px; }
+  .submit input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 13px 14px; background: var(--white); }
+  .submit input[aria-invalid="true"] { border-color: var(--warn); }
+  .field-err { color: var(--warn); font-size: .88rem; margin: 0; min-height: 1.2em; }
+
+  /* Connect modal */
+  .modal { position: fixed; z-index: 51; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, 100% - 24px); background: var(--white); border-radius: 22px; padding: 24px; box-shadow: 0 20px 60px rgba(23,23,28,.25); }
+  .modal h2 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .modal > p { margin: 0 0 18px; color: var(--muted); }
+  .modal label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 6px; }
+  .modal input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .modal .demo-note { font-weight: 400; color: var(--muted); }
+  .platforms { display: grid; gap: 8px; margin-top: 4px; }
+  .platforms .btn { width: 100%; justify-content: flex-start; padding: 14px 16px; }
+  .p-dot { width: 22px; height: 22px; border-radius: 7px; }
+  .modal-x { position: absolute; top: 14px; right: 14px; }
+  .modal-scrim { z-index: 50; }
+
+  /* My videos */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 26px 0 28px; }
+  .stat { background: var(--white); border: 1.5px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  .stat span { color: var(--muted); font-size: .9rem; display: block; }
+  .stat b { font-size: 1.9rem; font-weight: 800; font-stretch: 85%; letter-spacing: -0.02em; display: block; line-height: 1.1; margin-top: 4px; }
+  .stat small { color: var(--muted); font-size: .85rem; }
+  .stat.main { background: var(--mint); border-color: var(--mint); }
+  .vids { display: grid; gap: 12px; }
+  .vid { background: var(--white); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 18px; display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; }
+  .vid .tile { width: 48px; height: 48px; font-size: 1.2rem; border-radius: 13px; }
+  .vid-title { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .vid-title b { font-size: 1.05rem; }
+  .vid-url { color: var(--muted); font-size: .85rem; word-break: break-all; display: block; margin-top: 2px; }
+  .vid-nums { display: flex; gap: 22px; text-align: right; }
+  .vid-nums span { display: block; color: var(--muted); font-size: .8rem; }
+  .vid-nums b { font-size: 1.1rem; }
+  .vid-nums .earned b { color: var(--accent-dark); }
+  .status { display: inline-flex; align-items: center; gap: 6px; }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .live::before { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .3; } }
+  .note { color: var(--muted); font-size: .9rem; margin-top: 18px; }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60; background: var(--ink); color: var(--white); padding: 12px 18px; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,.2); max-width: calc(100% - 32px); }
+
+  footer { color: var(--muted); font-size: .88rem; padding-bottom: 40px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .linkish { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) { .live::before { animation: none; } .btn { transition: none; } }
+
+  @media (max-width: 860px) {
+    .offers { grid-template-columns: 1fr; }
+    .how { grid-template-columns: 1fr; gap: 8px; }
+    .vid { grid-template-columns: 48px 1fr; }
+    .vid-nums { grid-column: 1 / -1; justify-content: space-between; text-align: left; border-top: 1.5px solid var(--line); padding-top: 12px; }
+  }
+  @media (max-width: 640px) {
+    .app-top .wrap { gap: 10px; height: auto; padding: 10px 0; flex-wrap: wrap; }
+    .logo small { display: none; }
+    .app-nav { order: 3; width: 100%; margin: 0; }
+    .app-nav a { flex: 1; justify-content: center; }
+    .me-chip span { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats .stat:first-child { grid-column: 1 / -1; }
+    .toggle { margin-left: 0; width: 100%; }
+    .sheet { width: 100%; }
+    .demo-bar .label { display: none; }
+    .demo-bar .wrap { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="navigation" aria-label="Demo pages">
+  <div class="wrap">
+    <span class="label">Plug demo</span>
+    <div class="demo-tabs">
+      <a href="plug">Landing page</a>
+      <a href="plug-app" aria-current="page">Creator app</a>
+    </div>
+  </div>
+</div>
+
+<header class="app-top">
+  <div class="wrap">
+    <a class="logo" href="#offers"><span class="logo-mark" aria-hidden="true"></span>plug <small>for creators</small></a>
+    <nav class="app-nav" aria-label="App">
+      <a href="#offers" id="nav-offers">Offers</a>
+      <a href="#videos" id="nav-videos">My videos <span class="count" id="vid-count" hidden>0</span></a>
+    </nav>
+    <div class="me" id="me"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Offers view -->
+  <section class="wrap" id="view-offers" aria-labelledby="offers-title">
+    <h1 id="offers-title">Pick something to post about</h1>
+    <p class="lead">Every offer pays you for sales from your video, and most also pay for views. Post on your own account; we track the rest.</p>
+    <ol class="how">
+      <li><div>Pick an offer<span>Check you qualify before you film</span></div></li>
+      <li><div>Get your link and code<span>One tap once your account is connected</span></div></li>
+      <li><div>Post, then paste the link here<span>Views and sales start counting</span></div></li>
+    </ol>
+    <div class="filters" role="group" aria-label="Filter offers">
+      <div id="chips" style="display:contents"></div>
+      <label class="toggle off" id="qual-toggle"><input type="checkbox" id="only-qual" disabled> Only offers I qualify for</label>
+    </div>
+    <div class="offers" id="offer-list"></div>
+  </section>
+
+  <!-- Videos view -->
+  <section class="wrap" id="view-videos" aria-labelledby="videos-title" hidden>
+    <h1 id="videos-title">My videos</h1>
+    <p class="lead">Views and sales update through the day. Earnings are held for 7 days so refunds and fake views come off first, then paid every Friday.</p>
+    <div class="stats">
+      <div class="stat main"><span>Earned so far</span><b class="num" id="s-total">$0.00</b><small id="s-pending">Nothing pending yet</small></div>
+      <div class="stat"><span>Views</span><b class="num" id="s-views">0</b><small>across all videos</small></div>
+      <div class="stat"><span>Sales</span><b class="num" id="s-sales">0</b><small>tracked to your link or code</small></div>
+    </div>
+    <div class="vids" id="vid-list"></div>
+    <p class="note">Payouts go to PayPal or your bank. <button class="linkish" type="button" id="payout-btn">Set up payouts</button></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plug is a concept demo. Companies are fictional and nothing you enter is sent anywhere.</span>
+    <button class="linkish" type="button" id="reset">Reset demo</button>
+  </div>
+</footer>
+
+<!-- Offer sheet -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
+
+<!-- Connect modal -->
+<div class="scrim modal-scrim" id="modal-scrim" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <button class="close modal-x" type="button" id="modal-close" aria-label="Close">&times;</button>
+  <h2 id="modal-title">Connect your account</h2>
+  <p>We read your follower count and the views on videos you submit. We never post for you.</p>
+  <label for="handle">Your handle</label>
+  <input id="handle" placeholder="@yourname" autocomplete="off">
+  <label for="followers">Followers <span class="demo-note">(demo only, normally read from your account)</span></label>
+  <input id="followers" type="number" inputmode="numeric" min="0" value="2400">
+  <div class="platforms">
+    <button class="btn btn-ghost" type="button" data-platform="TikTok"><span class="p-dot" style="background:#17171C"></span>Connect TikTok</button>
+    <button class="btn btn-ghost" type="button" data-platform="Instagram"><span class="p-dot" style="background:#E86A92"></span>Connect Instagram</button>
+    <button class="btn btn-ghost" type="button" data-platform="YouTube"><span class="p-dot" style="background:#E5483A"></span>Connect YouTube</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function () {
+  // ---------- Data ----------
+  var BASE_MUSTS = ['Say your code out loud or put it on screen', 'Add #ad to your caption', 'At least 15 seconds long'];
+  var OFFERS = [
+    { id: 'halo', name: 'Halo Sleep', cat: 'Health', what: 'Blackout sleep masks', color: 'peach',
+      sale: { type: 'pct', value: 15, aov: 42 }, views: { rate: 0.50, cap: 500 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'US or Canada',
+      perk: 'Free mask shipped to you in 3 days', budget: 4200, posted: 132,
+      musts: ['Show yourself wearing the mask'], ideas: ['"I slept in total darkness for 7 nights"', 'The thing that fixed my 6am wake-ups', 'Your sleep score before and after'] },
+    { id: 'ledgerly', name: 'Ledgerly', cat: 'Apps', what: 'Budgeting app with a free trial', color: 'butter',
+      sale: { type: 'flat', value: 18, unit: 'paid signup' }, views: { rate: 0.30, cap: 300 }, min: 500, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
+      perk: 'Free year of Ledgerly Premium', budget: 6000, posted: 88,
+      musts: ['Show the app on your screen'], ideas: ['"How I saved $500 this month"', 'Rate my spending, then fix it', 'A no-spend week with the app'] },
+    { id: 'fernway', name: 'Fernway', cat: 'Food', what: 'Plant-based protein powder', color: 'mint',
+      sale: { type: 'pct', value: 20, aov: 55 }, views: { rate: 0.40, cap: 400 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'US only',
+      perk: 'Free tub in the flavour you pick', budget: 3100, posted: 61,
+      musts: ['Make or drink something with it on camera'], ideas: ['A taste test with a friend', 'What I eat in a day, high protein', 'Rating every flavour'] },
+    { id: 'northlane', name: 'Northlane Tutors', cat: 'Education', what: 'Online SAT and MCAT prep', color: 'sky',
+      sale: { type: 'flat', value: 35, unit: 'booked student' }, views: null, min: 0, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'US or Canada',
+      perk: 'Free full-length practice test', budget: 5000, posted: 40,
+      musts: ['Mention the free first session'], ideas: ['How I raised my score by 150 points', 'Study with me for an hour', 'The mistake everyone makes on test day'] },
+    { id: 'brightcup', name: 'Brightcup', cat: 'Home', what: 'Reusable coffee cups', color: 'rose',
+      sale: { type: 'pct', value: 18, aov: 30 }, views: { rate: 0.35, cap: 250 }, min: 1000, platforms: ['TikTok', 'Instagram'], region: 'Anywhere',
+      perk: 'Free cup in your colour', budget: 2400, posted: 104,
+      musts: ['Use the cup in your real routine'], ideas: ['My morning coffee routine', 'Drop test, does it leak?', 'How much I saved skipping paper cups'] },
+    { id: 'loop', name: 'Loop Laundry', cat: 'Services', what: 'Laundry pickup and delivery', color: 'lilac',
+      sale: { type: 'flat', value: 12, unit: 'first order' }, views: { rate: 0.25, cap: 200 }, min: 500, platforms: ['TikTok', 'Instagram'], region: 'Toronto or Montreal only',
+      perk: '$40 of free laundry', budget: 1800, posted: 27,
+      musts: ['Show the pickup or the folded delivery'], ideas: ['I outsourced my laundry for a month', 'Student apartment hack', 'Timing a pickup to delivery'] },
+    { id: 'pixelpal', name: 'Pixelpal', cat: 'Apps', what: 'Photo editing app', color: 'lilac',
+      sale: { type: 'flat', value: 8, unit: 'paid subscriber' }, views: { rate: 0.60, cap: 600 }, min: 2000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
+      perk: 'Free Pixelpal Pro for life', budget: 9000, posted: 210,
+      musts: ['Show a before and after edit'], ideas: ['Editing my camera roll in 30 seconds', 'Recreating a famous photo look', 'Fixing my friends\' photos'] },
+    { id: 'ember', name: 'Ember & Oak', cat: 'Home', what: 'Hand-poured soy candles', color: 'peach',
+      sale: { type: 'pct', value: 25, aov: 38 }, views: null, min: 0, platforms: ['TikTok', 'Instagram'], region: 'US or Canada',
+      perk: 'Two free candles', budget: 1500, posted: 33,
+      musts: ['Light the candle on camera'], ideas: ['Room reset with me', 'Ranking scents blind', 'Cozy desk setup'] },
+    { id: 'stride', name: 'Stride Lab', cat: 'Health', what: 'Custom running insoles', color: 'sky',
+      sale: { type: 'pct', value: 15, aov: 60 }, views: { rate: 0.45, cap: 450 }, min: 5000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'US only',
+      perk: 'Free pair fitted to your shoes', budget: 7500, posted: 52,
+      musts: ['Show them in your shoes on a run'], ideas: ['My first 10K with new insoles', 'Fixing my shin splints', 'Runner\'s honest review'] },
+    { id: 'quill', name: 'Quill', cat: 'Apps', what: 'AI note taker for students', color: 'mint',
+      sale: { type: 'flat', value: 10, unit: 'paid signup' }, views: { rate: 0.50, cap: 500 }, min: 1000, platforms: ['TikTok', 'Instagram', 'YouTube'], region: 'Anywhere',
+      perk: 'Free semester of Quill Pro', budget: 5200, posted: 147,
+      musts: ['Show Quill taking notes in a real class or lecture'], ideas: ['How I study for finals in half the time', 'Lecture to flashcards in one click', 'Day in my life as a student'] }
+  ];
+  var CATS = ['All', 'Apps', 'Health', 'Food', 'Home', 'Education', 'Services'];
+  var COLORS = { peach: '--peach', butter: '--butter', mint: '--mint', sky: '--sky', rose: '--rose', lilac: '--lilac' };
+
+  // ---------- State ----------
+  var KEY = 'plug-demo-v1';
+  var state = { me: null, joined: {}, videos: [] };
+  try { var saved = JSON.parse(localStorage.getItem(KEY)); if (saved) state = saved; } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var filter = 'All', onlyQual = false, openId = null, pendingJoin = null, lastFocus = null;
+
+  // ---------- Helpers ----------
+  var usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  var usd0 = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  var int = new Intl.NumberFormat('en-US');
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function byId(id) { for (var i = 0; i < OFFERS.length; i++) if (OFFERS[i].id === id) return OFFERS[i]; }
+  function perSale(o) { return o.sale.type === 'pct' ? o.sale.aov * o.sale.value / 100 : o.sale.value; }
+  function saleLabel(o) { return o.sale.type === 'pct' ? o.sale.value + '% of each sale' : usd0.format(o.sale.value) + ' per ' + o.sale.unit; }
+  function viewLabel(o) { return o.views ? usd.format(o.views.rate) + ' per 1,000 views' : 'Sales only'; }
+  function earnings(o, views, sales) { var v = o.views ? Math.min(views / 1000 * o.views.rate, o.views.cap) : 0; return sales * perSale(o) + v; }
+  function minLabel(o) { return o.min ? int.format(o.min) + '+ followers' : 'Any follower count'; }
+  function tile(o) { return '<span class="tile" style="background:var(' + COLORS[o.color] + ')" aria-hidden="true">' + esc(o.name.charAt(0)) + '</span>'; }
+  function qualifies(o) {
+    if (!state.me) return null;
+    return state.me.followers >= o.min && o.platforms.indexOf(state.me.platform) > -1;
+  }
+  function whyNot(o) {
+    if (o.platforms.indexOf(state.me.platform) < 0) return 'Not on ' + state.me.platform;
+    return 'Needs ' + int.format(o.min) + ' followers';
+  }
+  function fmtDate(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+  function payDay(ts) { var d = new Date(ts + 7 * 864e5); while (d.getDay() !== 5) d = new Date(d.getTime() + 864e5); return d; }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2800); }
+  function copy(text, what) {
+    function done() { toast(what + ' copied'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done();
+  }
+
+  // ---------- Header ----------
+  function renderMe() {
+    var el = $('me');
+    if (state.me) {
+      el.innerHTML = '<div class="me-chip"><span class="avatar">' + esc(state.me.handle.charAt(1).toUpperCase() || 'Y') + '</span><div><b>' + esc(state.me.handle) + '</b><span>' + int.format(state.me.followers) + ' on ' + esc(state.me.platform) + '</span></div></div>';
+    } else {
+      el.innerHTML = '<button class="btn btn-sm" type="button" id="connect-btn">Connect account</button>';
+      $('connect-btn').onclick = function () { openModal(null); };
+    }
+    var qt = $('qual-toggle'), oq = $('only-qual');
+    oq.disabled = !state.me; qt.classList.toggle('off', !state.me);
+    var n = state.videos.length, c = $('vid-count');
+    c.hidden = !n; c.textContent = n;
+  }
+
+  // ---------- Offers ----------
+  function renderChips() {
+    $('chips').innerHTML = CATS.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === filter) + '" data-cat="' + c + '">' + c + '</button>'; }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (b) { b.onclick = function () { filter = b.dataset.cat; renderChips(); renderOffers(); }; });
+  }
+  function renderOffers() {
+    var list = OFFERS.filter(function (o) {
+      if (filter !== 'All' && o.cat !== filter) return false;
+      if (onlyQual && state.me && !qualifies(o)) return false;
+      return true;
+    });
+    if (!list.length) {
+      $('offer-list').innerHTML = '<div class="empty"><b>No offers match</b><p>Try another category, or turn off the qualify filter.</p></div>';
+      return;
+    }
+    $('offer-list').innerHTML = list.map(function (o) {
+      var q = qualifies(o), badge = '';
+      if (state.joined[o.id]) badge = '<span class="badge badge-in">You\'re in</span>';
+      else if (q === true) badge = '<span class="badge badge-ok">You qualify</span>';
+      else if (q === false) badge = '<span class="badge badge-no">' + esc(whyNot(o)) + '</span>';
+      return '<button class="offer" type="button" data-open="' + o.id + '">' + tile(o) +
+        '<span class="offer-body"><span class="offer-name"><b>' + esc(o.name) + '</b>' + badge + '</span>' +
+        '<span class="offer-what">' + esc(o.what) + '</span>' +
+        '<span class="pay"><span><strong>' + esc(saleLabel(o)) + '</strong></span>' + (o.views ? '<span>+ ' + esc(viewLabel(o)) + '</span>' : '') + '</span>' +
+        '<span class="req"><span>' + esc(minLabel(o)) + '</span><span>' + esc(o.platforms.join(', ')) + '</span><span>' + esc(o.region) + '</span></span></span></button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-open]'), function (b) { b.onclick = function () { location.hash = 'offer/' + b.dataset.open; }; });
+  }
+
+  // ---------- Sheet ----------
+  function openSheet(id) {
+    var o = byId(id); if (!o) { location.hash = 'offers'; return; }
+    if (openId !== id) lastFocus = document.activeElement;
+    openId = id;
+    renderSheet();
+    $('scrim').hidden = false; $('sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { var c = $('sheet').querySelector('.close'); if (c) c.focus(); }, 0);
+  }
+  function closeSheet() {
+    if (!openId) return;
+    openId = null; $('scrim').hidden = true; $('sheet').hidden = true; document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function check(ok, text, sub) {
+    var cls = ok === true ? 'ok' : ok === false ? 'no' : '';
+    var sym = ok === true ? '&#10003;' : ok === false ? '&#10005;' : '';
+    return '<li><span class="mark ' + cls + '" aria-hidden="true">' + sym + '</span><div>' + text + (sub ? '<small>' + sub + '</small>' : '') + '</div></li>';
+  }
+  function renderSheet() {
+    var o = byId(openId), me = state.me, j = state.joined[o.id], q = qualifies(o);
+    var exViews = 20000, exSales = 10;
+    var h = '<div class="sheet-head">' + tile(o) + '<div><h2 id="sheet-title">' + esc(o.name) + '</h2><p>' + esc(o.what) + '</p></div>' +
+      '<button class="close" type="button" aria-label="Close">&times;</button></div><div class="sheet-body">';
+    h += '<div class="meta"><span>' + int.format(o.posted) + ' creators posting</span><span>' + usd0.format(o.budget) + ' left this month</span></div>';
+
+    if (j) {
+      h += '<div class="kit"><h3>Your link and code</h3><p>Put the code on screen or say it, and the link in your bio. Every sale through either one is yours.</p>' +
+        '<div class="copy-row"><div><span>Code</span><code>' + esc(j.code) + '</code></div><button class="btn btn-ghost btn-sm" type="button" data-copy="' + esc(j.code) + '" data-what="Code">Copy</button></div>' +
+        '<div class="copy-row"><div><span>Link</span><code>' + esc(j.link) + '</code></div><button class="btn btn-ghost btn-sm" type="button" data-copy="https://' + esc(j.link) + '" data-what="Link">Copy</button></div>' +
+        '<ol class="steps"><li><div><b>Film it</b><small>Follow the checklist below. Keep it real; your own style works best.</small></div></li>' +
+        '<li><div><b>Post it on ' + esc(me.platform) + '</b><small>Code on screen or in the caption, link in your bio, #ad in the caption.</small></div></li>' +
+        '<li><div><b>Paste your video link</b><small>We start counting views and sales right away.</small>' +
+        '<form class="submit" id="submit-form" novalidate><label for="vid-url" class="visually-hidden">Video link</label>' +
+        '<input id="vid-url" type="url" inputmode="url" placeholder="https://www.' + (me.platform === 'YouTube' ? 'youtube.com/shorts/…' : me.platform === 'Instagram' ? 'instagram.com/reel/…' : 'tiktok.com/@you/video/…') + '" autocomplete="off">' +
+        '<p class="field-err" id="vid-err"></p><button class="btn btn-green" type="submit">Submit video</button></form></div></li></ol></div>';
+    }
+
+    h += '<div class="block"><h3>What you earn</h3><div class="earn">' +
+      '<div class="earn-row"><span>Per sale</span><b>' + esc(saleLabel(o)) + (o.sale.type === 'pct' ? ' <small>(about ' + usd.format(perSale(o)) + ')</small>' : '') + '</b></div>' +
+      '<div class="earn-row"><span>Per 1,000 views</span><b>' + (o.views ? usd.format(o.views.rate) + ' <small>(up to ' + usd0.format(o.views.cap) + ' a video)</small>' : 'None, sales only') + '</b></div>' +
+      '<p class="ex">Example: a video with ' + int.format(exViews) + ' views and ' + exSales + ' sales pays <b>' + usd.format(earnings(o, exViews, exSales)) + '</b>.</p></div></div>';
+
+    h += '<div class="block"><h3>To qualify</h3><ul class="checks">' +
+      check(me ? me.followers >= o.min : null, minLabel(o), me ? 'You have ' + int.format(me.followers) : 'Checked when you connect your account') +
+      check(me ? o.platforms.indexOf(me.platform) > -1 : null, 'Post on ' + o.platforms.join(', '), me ? 'You\'re connected on ' + me.platform : '') +
+      check(null, o.region === 'Anywhere' ? 'Open to creators anywhere' : 'Live in ' + o.region, 'You confirm this when you get your link') +
+      check(null, '18 or older', '') + '</ul></div>';
+
+    h += '<div class="block"><h3>Your video needs</h3><ul class="checks">' + o.musts.concat(BASE_MUSTS).map(function (m) { return check(null, esc(m), ''); }).join('') + '</ul></div>';
+    h += '<div class="block"><h3>Ideas that work</h3><ul class="ideas">' + o.ideas.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>';
+    h += '<div class="block"><h3>You also get</h3><div class="perk">' + esc(o.perk) + '</div></div>';
+    h += '</div>';
+
+    if (!j) {
+      var label = 'Get my link and code', dis = '', foot = 'Free to join. No contract.';
+      if (!me) { label = 'Connect account to get my link'; foot = 'Takes about 10 seconds.'; }
+      else if (!q) { dis = ' disabled'; label = whyNot(o); foot = 'Try an offer marked "You qualify".'; }
+      h += '<div class="sheet-foot"><button class="btn btn-green" type="button" id="join-btn"' + dis + '>' + esc(label) + '</button><p>' + foot + '</p></div>';
+    }
+    var s = $('sheet'); s.innerHTML = h;
+    s.querySelector('.close').onclick = function () { location.hash = 'offers'; };
+    Array.prototype.forEach.call(s.querySelectorAll('[data-copy]'), function (b) { b.onclick = function () { copy(b.dataset.copy, b.dataset.what); }; });
+    var jb = $('join-btn'); if (jb) jb.onclick = function () { if (!state.me) openModal(o.id); else join(o.id); };
+    var f = $('submit-form'); if (f) f.onsubmit = function (e) { e.preventDefault(); submitVideo(o.id); };
+  }
+
+  function join(id) {
+    var o = byId(id), base = state.me.handle.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 10) || 'CREATOR';
+    state.joined[id] = { code: base, link: 'plug.to/' + id + '/' + state.me.handle.replace(/^@/, '').toLowerCase() };
+    save(); renderSheet(); renderOffers();
+    $('sheet').querySelector('.sheet-body').scrollTop = 0;
+    toast('You\'re in. Your link and code are ready.');
+  }
+
+  function submitVideo(id) {
+    var input = $('vid-url'), err = $('vid-err'), v = input.value.trim();
+    var ok = /^https?:\/\/(www\.|m\.|vm\.)?(tiktok\.com|instagram\.com|youtube\.com|youtu\.be)\/\S+/i.test(v);
+    if (!ok) {
+      input.setAttribute('aria-invalid', 'true');
+      err.textContent = 'Paste the full link to your post, starting with https://www.tiktok.com, instagram.com or youtube.com.';
+      input.focus(); return;
+    }
+    if (state.videos.some(function (x) { return x.url === v; })) { err.textContent = 'You already submitted this video.'; return; }
+    state.videos.unshift({ id: Date.now(), offer: id, url: v, at: Date.now(), views: 0, sales: 0, checked: false });
+    save(); renderMe();
+    toast('Video submitted. Views start counting now.');
+    location.hash = 'videos';
+  }
+
+  // ---------- Connect modal ----------
+  function openModal(joinAfter) {
+    pendingJoin = joinAfter;
+    $('modal-scrim').hidden = false; $('modal').hidden = false;
+    $('handle').focus();
+  }
+  function closeModal() { $('modal-scrim').hidden = true; $('modal').hidden = true; }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-platform]'), function (b) {
+    b.onclick = function () {
+      var h = $('handle').value.trim().replace(/\s+/g, '') || 'yourname';
+      if (h.charAt(0) !== '@') h = '@' + h;
+      var f = Math.max(0, parseInt($('followers').value, 10) || 0);
+      state.me = { handle: h, followers: f, platform: b.dataset.platform };
+      save(); closeModal(); renderMe(); renderOffers();
+      toast('Connected ' + b.dataset.platform + ' as ' + h);
+      if (pendingJoin) { var id = pendingJoin; pendingJoin = null; if (qualifies(byId(id))) join(id); else renderSheet(); }
+      else if (openId) renderSheet();
+    };
+  });
+  $('modal-close').onclick = closeModal; $('modal-scrim').onclick = closeModal;
+
+  // ---------- Videos ----------
+  function renderVideos() {
+    var tv = 0, ts = 0, te = 0, earliest = null;
+    state.videos.forEach(function (v) { var o = byId(v.offer); tv += v.views; ts += v.sales; te += earnings(o, v.views, v.sales); if (!earliest || v.at < earliest) earliest = v.at; });
+    $('s-total').textContent = usd.format(te); $('s-views').textContent = int.format(tv); $('s-sales').textContent = int.format(ts);
+    $('s-pending').textContent = state.videos.length ? 'Pays out Friday, ' + fmtDate(payDay(earliest)) : 'Nothing pending yet';
+    if (!state.videos.length) {
+      $('vid-list').innerHTML = '<div class="empty"><b>No videos yet</b><p>Pick an offer, post your video, then paste its link to start tracking.</p><a class="btn" href="#offers">Browse offers</a></div>';
+      return;
+    }
+    $('vid-list').innerHTML = state.videos.map(function (v) {
+      var o = byId(v.offer);
+      var st = v.checked ? '<span class="badge badge-ok status live">Tracking</span>' : '<span class="badge badge-in status">Checking your post</span>';
+      return '<div class="vid">' + tile(o) + '<div><div class="vid-title"><b>' + esc(o.name) + '</b>' + st + '</div>' +
+        '<a class="vid-url" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + esc(v.url) + '</a></div>' +
+        '<div class="vid-nums"><div><span>Views</span><b class="num">' + int.format(v.views) + '</b></div><div><span>Sales</span><b class="num">' + int.format(v.sales) + '</b></div>' +
+        '<div class="earned"><span>Earned</span><b class="num">' + usd.format(earnings(o, v.views, v.sales)) + '</b></div></div></div>';
+    }).join('');
+  }
+  // Simulated tracking while the page is open
+  setInterval(function () {
+    var changed = false;
+    state.videos.forEach(function (v) {
+      var age = (Date.now() - v.at) / 1000;
+      if (!v.checked) { if (age > 3) { v.checked = true; changed = true; } return; }
+      var add = Math.round((700 + Math.random() * 1800) * Math.max(0.2, 1 / (1 + age / 600)));
+      v.views += add;
+      var expected = Math.floor(v.views * 0.001);
+      if (v.sales < expected && Math.random() < 0.6) v.sales += 1;
+      changed = true;
+    });
+    if (changed) { save(); if (!$('view-videos').hidden) renderVideos(); }
+  }, 1500);
+
+  $('payout-btn').onclick = function () { toast('In the real app, you\'d add PayPal or your bank here.'); };
+  $('reset').onclick = function () {
+    state = { me: null, joined: {}, videos: [] }; save();
+    renderMe(); renderOffers(); renderVideos(); closeSheet(); location.hash = 'offers'; toast('Demo reset');
+  };
+  $('only-qual').onchange = function () { onlyQual = this.checked; renderOffers(); };
+
+  // ---------- Routing ----------
+  function route() {
+    var h = location.hash.replace(/^#/, '') || 'offers';
+    var isVideos = h === 'videos';
+    $('view-offers').hidden = isVideos; $('view-videos').hidden = !isVideos;
+    $('nav-offers').toggleAttribute('aria-current', !isVideos); if (!isVideos) $('nav-offers').setAttribute('aria-current', 'page');
+    $('nav-videos').toggleAttribute('aria-current', isVideos); if (isVideos) $('nav-videos').setAttribute('aria-current', 'page');
+    if (h.indexOf('offer/') === 0) openSheet(h.slice(6)); else closeSheet();
+    if (isVideos) { renderVideos(); window.scrollTo(0, 0); }
+  }
+  window.addEventListener('hashchange', route);
+  $('scrim').onclick = function () { location.hash = 'offers'; };
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('modal').hidden) closeModal(); else if (openId) location.hash = 'offers';
+  });
+
+  renderMe(); renderChips(); renderOffers(); route();
+})();
+</script>
+</body>
+</html>
