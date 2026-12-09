@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join me on Hustle Cup</title>
+<meta name="description" content="Race your friends to the biggest side-hustle year. Download Hustle Cup and add my friend code.">
+<!-- Safari on iPhone shows an "Open / Get" banner for the app at the top of the page. -->
+<meta name="apple-itunes-app" content="app-id=6845253235">
+<meta property="og:title" content="Race me on Hustle Cup">
+<meta property="og:description" content="Log every side-hustle dollar and see who finishes the year on top. Download the app and add my friend code.">
+<meta property="og:image" content="https://gabrielcaribe.com/hustlecup/icon.png">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/hustlecup/icon.png">
+<style>
+:root{--ink:#0F2E22;--green:#1F7A4D;--mint:#CDEBD9;--paper:#F6FBF8;--muted:#4C6B5D;--gold:#E8B931}
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--mint);min-height:100vh}
+main{max-width:460px;margin:0 auto;padding:40px 22px 50px;text-align:center}
+.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 24px rgba(15,46,34,.2)}
+h1{font-size:30px;line-height:1.15;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0 0 26px}
+.code{background:#fff;border-radius:20px;padding:18px;margin:0 0 18px}
+.code small{display:block;color:var(--muted);font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.code b{display:block;font-size:44px;letter-spacing:.18em;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+button,.store{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-family:inherit;font-size:18px;font-weight:700;line-height:1.2;cursor:pointer;text-decoration:none}
+button{background:#E3F2E9;color:var(--ink)}
+.store{background:var(--ink);color:#fff;margin-bottom:26px}
+ol{text-align:left;background:#fff;border-radius:20px;padding:18px 18px 18px 40px;margin:0}
+ol li{margin:6px 0}
+footer{color:var(--muted);font-size:14px;margin-top:26px}footer a{color:var(--green)}
+</style>
+</head><body>
+<main>
+<img class="icon" src="/hustlecup/icon.png" alt="Hustle Cup">
+<h1 id="title">You're invited to Hustle Cup</h1>
+<p class="sub">Race your friends to the biggest side&#8209;hustle year. Log every dollar you make on the side and see who finishes on top.</p>
+
+<div class="code" id="codeBox" hidden>
+  <small>Friend code</small>
+  <b id="code"></b>
+  <button id="copy" type="button">Copy code</button>
+</div>
+
+<a class="store" href="https://apps.apple.com/app/id6845253235">Get Hustle Cup on the App Store</a>
+
+<ol>
+  <li>Download Hustle Cup and open it.</li>
+  <li>Pick a name (a photo is optional).</li>
+  <li id="step3">Go to the <b>Profile</b> tab, type your friend's code, and tap <b>Add</b>.</li>
+</ol>
+
+<footer>Free on iPhone · <a href="/hustlecup">About Hustle Cup</a></footer>
+</main>
+<script>
+  // The link looks like /hustlecup/join?code=K7Q2MX&from=Sam. Only a 6-letter code and a
+  // short plain name are used, and only as text.
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  var from = (q.get('from') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 30);
+  if (from) {
+    document.getElementById('title').textContent = from + ' invited you to Hustle Cup';
+    document.title = from + ' invited you to Hustle Cup';
+  }
+  if (code.length === 6) {
+    document.getElementById('codeBox').hidden = false;
+    document.getElementById('code').textContent = code;
+    var step3 = document.getElementById('step3');
+    step3.textContent = '';
+    step3.append('Go to the ');
+    var b1 = document.createElement('b'); b1.textContent = 'Profile'; step3.append(b1);
+    step3.append(' tab, type ');
+    var b2 = document.createElement('b'); b2.textContent = code; step3.append(b2);
+    step3.append(', and tap ');
+    var b3 = document.createElement('b'); b3.textContent = 'Add'; step3.append(b3);
+    step3.append('.');
+    var btn = document.getElementById('copy');
+    btn.onclick = function () {
+      var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy code'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+    };
+  }
+</script>
+</body></html>
