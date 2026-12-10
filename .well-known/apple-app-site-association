@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["473AY75LMJ.com.hustlecup"],
+        "components": [
+          { "/": "/hustlecup/join", "comment": "Hustle Cup invite links open the app" },
+          { "/": "/hustlecup/join/*" }
+        ]
+      }
+    ]
+  }
+}
