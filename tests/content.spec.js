@@ -22,6 +22,8 @@ test.describe('projects in content.js', () => {
       await expect(page.locator('h1[data-field="title"]')).toHaveText(project.title);
       await expect(page).toHaveTitle(project.title + content.titleSuffix);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', project.description || project.summary);
+      await expect(page.locator('meta[name="robots"][content*="noindex"]'),
+        'a published page must not be hidden from Google: delete the template\'s robots line').toHaveCount(0);
       expect(errors).toEqual([]);
     });
   }
@@ -37,6 +39,8 @@ test.describe('posts in content.js', () => {
       expect(response.status()).toBe(200);
       await expect(page.locator('h1[data-field="title"]')).toHaveText(postTitle(content, post));
       await expect(page).toHaveTitle(postTitle(content, post) + content.titleSuffix);
+      await expect(page.locator('meta[name="robots"][content*="noindex"]'),
+        'a published page must not be hidden from Google: delete the template\'s robots line').toHaveCount(0);
       if (!isComingSoon(content, post)) {
         await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', post.description || post.summary);
       }

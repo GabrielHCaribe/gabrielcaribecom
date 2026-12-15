@@ -81,23 +81,23 @@ Left out on purpose:
 - The look of the animated background, because a pixel-by-pixel comparison of an
   animation is flaky and would catch nothing important.
 
-## Known failures (as of December 15, 2026)
+## Status
 
-When these were written, 16 of 96 tests failed, all because of real problems on the site:
+Every test passes. (The live-only check is skipped in a local run.) So a red test means
+something changed since then: read its message before anything else.
 
-- **Placeholder text**:
-  - "Your Name" in the tab title on `/projects` and `/blog`.
-  - "© 2026 Your Name" in the footers of `/projects`, `/blog` and the Blue Ocean post.
-  - Placeholder descriptions on `/`, `/projects` and `/blog`.
-  - `project-four`, `-five` and `-six` are unfinished pages that anyone can open.
-    Finish or delete them.
-- **Templates** have no `noindex`, so search engines may list them.
-- **Broken link**: `project-six` links to `/projects/project-one`, which doesn't exist.
-- **Hustle Cup**: `/hustlecup` says "Coming soon to the App Store", but the invite page
-  links to the App Store. One of the two is out of date.
-- **File sizes**:
-  - `0g.MOV` is 37 MB.
-  - `praxis2.png`, `CAD-Cristar.png`, `dronev4.png` and `tiktok.png` are over 1 MB.
+The first run, on December 15, 2026, found 16 real problems, all since fixed:
+
+- "Your Name" in tab titles and footers.
+- Placeholder search descriptions.
+- Three unfinished project pages anyone could open.
+- Templates visible to Google.
+- A broken link to `/projects/project-one`.
+- `/hustlecup` saying "Coming soon" while the invite page linked to the App Store.
+- Images of 1 to 4 MB, and a 37 MB video.
+
+**Making a page from a template?** Delete its `<meta name="robots" content="noindex">`
+line in your copy, or Google won't list the page. `content.spec.js` fails if you forget.
 
 ## Checking the tests themselves
 
