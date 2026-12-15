@@ -1,0 +1,2 @@
+# The test suite is not part of the website: keep it out of deployments.
+/tests

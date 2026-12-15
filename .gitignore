@@ -4,3 +4,7 @@ _preview-*.html
 _probe*.html
 node_modules/
 .vercel
+
+# Test output (see tests/README.md)
+test-results/
+playwright-report/
