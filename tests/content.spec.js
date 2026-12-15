@@ -2,9 +2,7 @@
    a typo in a slug gives a card that links to a 404, and nothing on the page looks wrong.
    These tests read content.js themselves, so adding a project or post needs no change here. */
 const { test, expect } = require('@playwright/test');
-const fs = require('fs');
-const path = require('path');
-const { ROOT, loadContent, visiblePosts, hiddenPosts, isComingSoon, postTitle, watchForErrors } = require('./helpers');
+const { loadContent, visiblePosts, hiddenPosts, isComingSoon, postTitle, existsExactCase, fileForUrl, watchForErrors } = require('./helpers');
 
 const content = loadContent();
 const featured = list => list.filter(item => item.featured);
@@ -12,10 +10,10 @@ const featured = list => list.filter(item => item.featured);
 test.describe('projects in content.js', () => {
   for (const project of content.projects) {
     test(`"${project.slug}" has its page, its image and the right title`, async ({ page, baseURL }) => {
-      expect(fs.existsSync(path.join(ROOT, 'projects', project.slug + '.html')),
+      expect(existsExactCase(`projects/${project.slug}.html`),
         `projects/${project.slug}.html should exist (the slug must match the file name exactly, capitals included)`).toBe(true);
       if (project.image) {
-        expect(fs.existsSync(path.join(ROOT, project.image)), `the card image ${project.image} should exist`).toBe(true);
+        expect(existsExactCase(project.image), `the card image ${project.image} should exist, capitals included`).toBe(true);
       }
 
       const errors = watchForErrors(page, baseURL);
@@ -32,7 +30,7 @@ test.describe('projects in content.js', () => {
 test.describe('posts in content.js', () => {
   for (const post of visiblePosts(content)) {
     test(`"${post.slug}" has its page and the right title`, async ({ page, baseURL }) => {
-      expect(fs.existsSync(path.join(ROOT, 'posts', post.slug + '.html')), `posts/${post.slug}.html should exist`).toBe(true);
+      expect(existsExactCase(`posts/${post.slug}.html`), `posts/${post.slug}.html should exist, capitals included`).toBe(true);
 
       const errors = watchForErrors(page, baseURL);
       const response = await page.goto('/posts/' + post.slug);
@@ -82,6 +80,7 @@ test.describe('lists built from content.js', () => {
       const hrefs = await page.locator('a.project-card, a.post-row').evaluateAll(links => links.map(a => a.href));
       for (const href of hrefs) {
         expect((await request.get(href)).status(), `card on ${listPage} links to ${href}`).toBe(200);
+        expect(fileForUrl(new URL(href).pathname), `card on ${listPage} links to ${href}: no file with those exact capitals`).not.toBeNull();
       }
     }
   });

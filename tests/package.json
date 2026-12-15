@@ -4,11 +4,12 @@
   "description": "Automated checks for gabrielcaribe.com. Lives in its own folder so the website itself keeps no dependencies.",
   "scripts": {
     "test": "playwright test",
-    "test:live": "BASE_URL=https://gabrielcaribe.com playwright test",
+    "test:live": "cross-env BASE_URL=https://gabrielcaribe.com playwright test",
     "report": "playwright show-report"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "cross-env": "10.1.0",
     "serve": "14.2.8"
   }
 }

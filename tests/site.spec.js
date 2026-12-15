@@ -3,7 +3,7 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
-const { ROOT, publicPages, watchForErrors } = require('./helpers');
+const { ROOT, publicPages, fileForUrl, watchForErrors } = require('./helpers');
 
 /* Size limits are a choice, not a rule: change them if you disagree. 1 MB is already a
    large photo on the web; a phone on mobile data feels a 10 MB video. */
@@ -62,8 +62,11 @@ test('every internal link on every page works', async ({ page, request, baseURL 
      requests, so checking them would fail at random. */
   const broken = [];
   for (const [target, from] of linkedFrom) {
+    const where = `${new URL(target).pathname} (linked from ${from})`;
     const status = (await request.get(target)).status();
-    if (status >= 400) broken.push(`${status}: ${target.slice(origin.length)} (linked from ${from})`);
+    if (status >= 400) broken.push(`${status}: ${where}`);
+    /* On Windows the local server ignores capitals, so also check for the exact file Vercel needs. */
+    else if (!fileForUrl(new URL(target).pathname)) broken.push(`capitals don't match any file, so the live site would 404: ${where}`);
   }
   expect(broken).toEqual([]);
 });

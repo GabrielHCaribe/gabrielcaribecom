@@ -43,6 +43,25 @@ function allPages() {
 
 const isTemplate = page => /-template\.html$/.test(page.file);
 
+/** True only if the file exists with exactly this capitalization. Windows and macOS ignore
+    capitals in file names, Vercel does not: on Windows, fs.existsSync('projects/Praxis.html')
+    finds praxis.html, while the live site answers /projects/Praxis with a 404. */
+function existsExactCase(relativePath) {
+  let dir = ROOT;
+  for (const name of relativePath.split(/[\\/]+/).filter(Boolean)) {
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory() || !fs.readdirSync(dir).includes(name)) return false;
+    dir = path.join(dir, name);
+  }
+  return true;
+}
+
+/** The file Vercel serves for a URL path (clean URLs), matched with exact capitals, or null. */
+function fileForUrl(pathname) {
+  const p = decodeURIComponent(pathname).replace(/^\/+|\/+$/g, '');
+  const candidates = p === '' ? ['index.html'] : [p, p + '.html', p + '/index.html'];
+  return candidates.find(c => existsExactCase(c) && fs.statSync(path.join(ROOT, c)).isFile()) || null;
+}
+
 /** The pages a visitor can actually reach: no templates, no unpublished posts (they redirect). */
 function publicPages() {
   const content = loadContent();
@@ -68,4 +87,7 @@ function watchForErrors(page, baseURL) {
   return errors;
 }
 
-module.exports = { ROOT, loadContent, visiblePosts, hiddenPosts, isComingSoon, postTitle, allPages, isTemplate, publicPages, watchForErrors };
+module.exports = {
+  ROOT, loadContent, visiblePosts, hiddenPosts, isComingSoon, postTitle,
+  allPages, isTemplate, publicPages, existsExactCase, fileForUrl, watchForErrors,
+};

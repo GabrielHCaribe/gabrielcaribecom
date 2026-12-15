@@ -7,15 +7,27 @@ click through every page yourself after each change.
 This folder has its own `package.json`, so the website itself still has no
 dependencies, and `.vercelignore` keeps the folder out of deployments.
 
-## One-time setup
+## One-time setup (Windows)
 
-You need Node.js 18 or newer (`node --version`). Then, from the repository root:
+1. Install [Git for Windows](https://git-scm.com/download/win) and
+   [Node.js](https://nodejs.org) version 20 or newer (the LTS installer).
+   Check with `node --version` in a new terminal.
+2. Open PowerShell (or the terminal in VS Code) in the repository folder, then run:
 
-```bash
+```powershell
 cd tests
 npm install
 npx playwright install chromium
 ```
+
+If PowerShell says *"running scripts is disabled on this system"*, either use
+Command Prompt instead, or allow scripts for your user once with:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+The commands are the same on macOS and Linux.
 
 ## Running them
 
@@ -35,10 +47,16 @@ When a test fails, read its message first: each one says what it expected and
 what it found. Then decide which is wrong, the site or the test. A test is code
 too, and can be wrong.
 
+**Capital letters.** Windows ignores capitals in file names, but Vercel doesn't: on
+your PC, `/projects/drone` opens `Drone.html`, while the live site answers it with a
+404. So the tests check that links, slugs and images match their files' capitals
+exactly. A failure that mentions capitals is a real bug, even though the page
+opens fine on your PC.
+
 ## What each file checks
 
 - **`content.spec.js`**: `content.js` agrees with the pages. Every project and post has
-  its `.html` file and image, its page loads, the title is right, the cards on the
+  its `.html` file and image (capitals included), its page loads, the title is right, the cards on the
   home page, `/projects` and `/blog` match `content.js`, and unpublished posts redirect
   to `/blog`. The tests read `content.js` themselves, so adding a project needs no
   change here.
@@ -51,7 +69,7 @@ too, and can be wrong.
   sender's name as text and never as code, and the copy button works. The content type
   of the Universal Links file can only be checked on the live site (`npm run test:live`).
 - **`site.spec.js`**: every page loads with no JavaScript errors or broken images, no
-  internal link is broken, the Dark/Fun toggle works (button, F key, remembered on the
+  internal link is broken or has capitals that don't match its file, the Dark/Fun toggle works (button, F key, remembered on the
   next page), nothing scrolls sideways on a phone, and images stay under 1 MB and videos
   under 10 MB.
 
